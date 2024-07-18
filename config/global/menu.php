@@ -288,6 +288,11 @@ return array(
                         'path' => 'setting/push_notification',
                         'bullet' => '<span class="bullet bullet-dot"></span>',
                     ),
+                    array(
+                        'title' => ' Send Notification',
+                        'path' => 'setting/send_notification',
+                        'bullet' => '<span class="bullet bullet-dot"></span>',
+                    ),
 
                 ),
             ),

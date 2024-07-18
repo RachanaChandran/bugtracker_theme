@@ -13,6 +13,7 @@ use App\Http\Controllers\Identity\CustomerController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\PushNotificationController;
+use App\Http\Controllers\SendNotificationController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -109,6 +110,10 @@ Route::middleware('auth')->group(function () {
         // Push Notification
         Route::get('push_notification', [PushNotificationController::class, 'index'])->name('push_notification.index');
         Route::post('push_notification/store', [PushNotificationController::class, 'store'])->name('push_notification.store');
+        // Send Notification
+        Route::get('send_notification', [SendNotificationController::class, 'index'])->name('send_notification.index');
+        Route::post('send_notification/store', [SendNotificationController::class, 'store'])->name('send_notification.store');
+
     });
 
 
