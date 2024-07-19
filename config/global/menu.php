@@ -238,6 +238,28 @@ return array(
             ),
         ),
 
+        ////News Post
+        array(
+            'title' => 'News Post',
+            'icon' => '<i class="bi bi-display" style="font-weight: 600;font-size: 18px;"></i>',
+
+            'classes' => array('item' => 'menu-accordion'),
+            'attributes' => array(
+                "data-kt-menu-trigger" => "click",
+            ),
+            'sub' => array(
+                'class' => 'menu-sub-accordion menu-active-bg',
+                'items' => array(
+
+                    array(
+                        'title' => 'Create News',
+                        'path' => 'newses',
+                        'bullet' => '<span class="bullet bullet-dot"></span>',
+                    ),
+                ),
+            ),
+        ),
+
         ////Access Control
         array(
             'title' => 'Access Control',

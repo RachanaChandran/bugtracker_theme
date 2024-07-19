@@ -10,6 +10,7 @@ use App\Http\Controllers\Logs\AuditLogsController;
 use App\Http\Controllers\Logs\SystemLogsController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\Identity\CustomerController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\PushNotificationController;
@@ -136,6 +137,14 @@ Route::middleware('auth')->group(function () {
     Route::get('edit_category/{id}', [CategoryController::class, 'edit'])->name('edit_category');
     Route::put('update_category/{id}', [CategoryController::class, 'update'])->name('update_category');
     Route::delete('category/destroy/{id}', [CategoryController::class, 'destroy'])->name('category.destroy');
+
+    //News Post
+    Route::resource('newses', NewsController::class)->only(['index']);
+
+    Route::get('news', [NewsController::class, 'index'])->name('news.index');
+    Route::get('create_news', [NewsController::class, 'create'])->name('create_news');
+    Route::post('add_news', [NewsController::class, 'store'])->name('add_news');
+    Route::get('edit_news/{id}', [NewsController::class, 'edit'])->name('edit_news');
 
     // Logs pages
     Route::prefix('log')->name('log.')->group(function () {
