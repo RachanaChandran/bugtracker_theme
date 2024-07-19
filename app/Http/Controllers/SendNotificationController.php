@@ -3,14 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-
 use App\Models\SendNotification;
+use App\Models\User;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 
 class SendNotificationController extends Controller
@@ -24,7 +20,6 @@ class SendNotificationController extends Controller
     {
         return view('pages.setting.send_notification.index');
     }
-
 
     public function store(Request $request)
     {
@@ -44,9 +39,30 @@ class SendNotificationController extends Controller
 
         $sendNotification->save();
 
+        // Retrieve all user emails
+        $users = User::all();
+
+        foreach ($users as $user) {
+            try {
+                Mail::send([], [], function ($message) use ($user, $sendNotification) {
+                    $message->to($user->email)
+                        ->subject($sendNotification->title)
+                        ->html($sendNotification->discription); 
+                });
+
+                // Optional: Log successful email sending
+                \Log::info("Notification sent to {$user->email}");
+            } catch (\Exception $e) {
+                // Optional: Log any error that occurs during email sending
+                \Log::error("Failed to send notification to {$user->email}: " . $e->getMessage());
+            }
+        }
+
         Session::flash('success', 'Notification sent successfully!');
 
         return redirect()->route('send_notification.index');
     }
 
+
 }
+
