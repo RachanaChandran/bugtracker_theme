@@ -52,8 +52,8 @@
                                                 <div class="custom-file">
                                                     <label class="required fs-6 fw-semibold mb-2">Upload Icon</label>
                                                     <!-- Display the current uploaded image name -->
-                                                    @if($category->upload_icon)
-                                                        <input type="text" class="form-control form-control-solid mb-2" value="{{ $category->upload_icon }}" readonly />
+                                                    @if($category->upload->name)
+                                                        <input type="text" class="form-control form-control-solid mb-2" value="{{ $category->upload->name }}" readonly />
                                                     @endif
                                                     <input type="file" accept="image/*" class="form-control form-control-solid custom-file-input" name="upload_icon" placeholder="" id="customFile" />
                                                     @error('upload_icon')

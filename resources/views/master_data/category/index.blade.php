@@ -100,6 +100,7 @@
                         <tr class="fs-7 fw-bold text-gray-400 border-bottom-0">
                         <th class="min-w-175px text-center">Id</th>
                             <th class="min-w-175px text-center">Category Name</th>
+                            <th class="min-w-175px text-center">Icon</th>
                             <th class="min-w-175px text-center">Status</th>                  
                             <th class="min-w-175px text-center">Created&nbsp;At</th>
                             <th class="min-w-175px text-center">Updated&nbsp;At</th>
@@ -111,28 +112,34 @@
                     <!-- end::Table head -->
                     <!-- begin::Table body -->
                     <tbody class="fixed">
-                    @foreach($categories as $category)
-                                        <tr>
-                                        <td class="p-0 pb-3 w-50px text-center">{{$category->id}}</td>
-                                            <td class="p-0 pb-3 w-50px text-center">{{$category->category_name }}</td>
-                                            <td class="p-0 pb-3 w-50px text-center">{{$category->status }}</td>
-                                            <td class="p-0 pb-3 w-50px text-center">{{$category->created_at}}</td>
-                                            <td class="p-0 pb-3 w-50px text-center">{{$category->updated_at}}</td>
-                                            <td class="p-0 pb-3 w-50px text-center">{{$category->created_by}}</td>
-                                            @if ($category->updated_by == null)
-                                                <td class="p-0 pb-3 w-50px text-center">-</td>
-                                            @else
-                                                <td class="p-0 pb-3 w-50px text-center">{{ $category->updated_by }}</td>
-                                            @endif
-                                            <td class="p-0 pb-3 w-50px text-center">
-                                <div class="d-flex justify-content-around">
-                                <a href="{{ route('edit_category', $category->id) }}" class="btn btn-light-primary font-weight-bold mr-2"> View </a>
-                                <a href="javascript:void(0)" data-id="{{ $category->id }}"class="btn btn-light-danger font-weight-bold delete-btn">Delete</a>
-                                </div>
-                            </td>
-                                            </td>
-                                        </tr>
-                                    @endforeach
+                        @foreach($categories as $category)
+                            <tr>
+                                <td class="p-0 pb-3 w-50px text-center">{{$category->id}}</td>
+                                <td class="p-0 pb-3 w-50px text-center">{{$category->category_name}}</td>
+                                <td class="p-0 pb-3 w-50px text-center">
+                                    @if($category->upload)
+                                        <img src="{{ asset('public/uploads/icons/' . $category->upload->name) }}" alt="{{ $category->upload->name }}" style="max-width: 50px; max-height: 50px;">
+                                    @else
+                                        No Icon
+                                    @endif
+                                </td>
+                                <td class="p-0 pb-3 w-50px text-center">{{$category->status}}</td>
+                                <td class="p-0 pb-3 w-50px text-center">{{$category->created_at}}</td>
+                                <td class="p-0 pb-3 w-50px text-center">{{$category->updated_at}}</td>
+                                <td class="p-0 pb-3 w-50px text-center">{{$category->created_by}}</td>
+                                @if ($category->updated_by == null)
+                                    <td class="p-0 pb-3 w-50px text-center">-</td>
+                                @else
+                                    <td class="p-0 pb-3 w-50px text-center">{{ $category->updated_by }}</td>
+                                @endif
+                                <td class="p-0 pb-3 w-50px text-center">
+                                    <div class="d-flex justify-content-around">
+                                        <a href="{{ route('edit_category', $category->id) }}" class="btn btn-light-primary font-weight-bold mr-2">View</a>
+                                        <a href="javascript:void(0)" data-id="{{ $category->id }}" class="btn btn-light-danger font-weight-bold delete-btn">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach               
                     </tbody>
                     <!-- end::Table body -->
                 </table>
