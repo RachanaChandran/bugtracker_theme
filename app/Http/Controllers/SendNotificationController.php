@@ -46,8 +46,8 @@ class SendNotificationController extends Controller
             try {
                 Mail::send([], [], function ($message) use ($user, $sendNotification) {
                     $message->to($user->email)
-                        ->subject($sendNotification->title)
-                        ->html($sendNotification->discription); 
+                        ->subject('News Admin Notification')
+                        ->html('<h1>' . $sendNotification->title . '</h1><p>' . $sendNotification->discription . '</p>');
                 });
 
                 // Optional: Log successful email sending
@@ -62,6 +62,7 @@ class SendNotificationController extends Controller
 
         return redirect()->route('send_notification.index');
     }
+
 
 
 }
