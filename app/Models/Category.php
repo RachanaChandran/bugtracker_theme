@@ -20,4 +20,8 @@ class Category extends Model
         'updated_by',
     ];
 
+    public function upload()
+    {
+        return $this->hasOne(Upload::class, 'ref_id')->where('module', 'Category');
+    }
 }

@@ -31,8 +31,11 @@ class CategoryController extends Controller
 
     public function index(Request $request)
     {
-        $perPage = $request->input('per_page', 10);
-        $categories = Category::paginate($perPage);
+        $perPage = $request->get('per_page', 10);
+    
+        // Fetch categories with their respective upload icons
+        $categories = Category::with('upload')->paginate($perPage);
+    
         return view('master_data.category.index', compact('categories', 'perPage'));
     }
 
