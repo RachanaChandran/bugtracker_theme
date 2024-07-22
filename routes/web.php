@@ -4,6 +4,7 @@ use App\Http\Controllers\Account\SettingsController;
 use App\Http\Controllers\ParameterMasterController;
 use App\Http\Controllers\Auth\SocialiteLoginController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\LanguageMasterController;
 use App\Http\Controllers\Documentation\LayoutBuilderController;
 use App\Http\Controllers\Documentation\ReferencesController;
 use App\Http\Controllers\Logs\AuditLogsController;
@@ -136,7 +137,8 @@ Route::middleware('auth')->group(function () {
     Route::get('edit_category/{id}', [CategoryController::class, 'edit'])->name('edit_category');
     Route::put('update_category/{id}', [CategoryController::class, 'update'])->name('update_category');
     Route::delete('category/destroy/{id}', [CategoryController::class, 'destroy'])->name('category.destroy');
-
+    //Language Master
+    Route::resource('language_master', LanguageMasterController::class)->only(['index']);
     // Logs pages
     Route::prefix('log')->name('log.')->group(function () {
         Route::resource('system', SystemLogsController::class)->only(['index', 'destroy']);
