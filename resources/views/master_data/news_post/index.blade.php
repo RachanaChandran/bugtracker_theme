@@ -103,7 +103,11 @@
                             <th class="min-w-175px text-center">Category</th>
                             <th class="min-w-175px text-center">Auther</th>
                             <th class="min-w-175px text-center">Title</th>
-                            <th class="min-w-175px text-center">Description</th>                            
+                            <th class="min-w-175px text-center">Description</th>
+                            <th class="min-w-175px text-center">Video Url</th>
+                            <th class="min-w-175px text-center">Source</th>
+                            <th class="min-w-175px text-center">Schedule Date</th>
+                            <th class="min-w-175px text-center">Schedule Time</th>                            
                             <th class="min-w-175px text-center">Created&nbsp;At</th>
                             <th class="min-w-175px text-center">Updated&nbsp;At</th>
                             <th class="min-w-175px text-center">Created&nbsp;By</th>
@@ -122,6 +126,10 @@
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->author }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->title }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->description }}</td>
+                                            <td class="p-0 pb-3 w-50px text-center">{{$news->video_url }}</td>
+                                            <td class="p-0 pb-3 w-50px text-center">{{$news->source }}</td>
+                                            <td class="p-0 pb-3 w-50px text-center">{{$news->schedule_date }}</td>
+                                            <td class="p-0 pb-3 w-50px text-center">{{$news->schedule_time }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->created_at}}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->updated_at}}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->created_by}}</td>

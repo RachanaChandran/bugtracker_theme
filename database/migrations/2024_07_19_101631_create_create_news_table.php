@@ -20,6 +20,10 @@ return new class extends Migration
             $table->string('author');
             $table->string('title');
             $table->string('description');
+            $table->string('video_url');
+            $table->string('source');
+            $table->date('schedule_date');
+            $table->time('schedule_time');
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();
