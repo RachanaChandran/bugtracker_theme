@@ -4,6 +4,7 @@ use App\Http\Controllers\Account\SettingsController;
 use App\Http\Controllers\ParameterMasterController;
 use App\Http\Controllers\Auth\SocialiteLoginController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\LanguageMasterController;
 use App\Http\Controllers\Documentation\LayoutBuilderController;
 use App\Http\Controllers\Documentation\ReferencesController;
 use App\Http\Controllers\Logs\AuditLogsController;
@@ -148,6 +149,8 @@ Route::middleware('auth')->group(function () {
     Route::put('update_news/{id}', [NewsController::class, 'update'])->name('update_news');
     Route::delete('news/destroy/{id}', [NewsController::class, 'destroy'])->name('news.destroy');
 
+    //Language Master
+    Route::resource('language_master', LanguageMasterController::class)->only(['index']);
     // Logs pages
     Route::prefix('log')->name('log.')->group(function () {
         Route::resource('system', SystemLogsController::class)->only(['index', 'destroy']);

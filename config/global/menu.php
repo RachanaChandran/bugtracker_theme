@@ -234,6 +234,12 @@ return array(
                         'path' => 'categories',
                         'bullet' => '<span class="bullet bullet-dot"></span>',
                     ),
+
+                    array(
+                        'title' => 'Language master',
+                        'path' => 'language_master',
+                        'bullet' => '<span class="bullet bullet-dot"></span>',
+                    ),
                 ),
             ),
         ),
