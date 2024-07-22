@@ -5,8 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreNewsRequest;
 use App\Models\News;
-use App\Http\Requests\StoreParameterMasterRequest;
-use App\Http\Requests\UpdateParameterMasterRequest;
+use App\Http\Requests\UpdateNewsRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,5 +55,36 @@ class NewsController extends Controller
     {
         $news = News::select()->where('id', $id->id)->first();
         return view('master_data.news_post._update', compact('id', 'news'));
+    }
+
+    public function update(UpdateNewsRequest $request, $id): RedirectResponse
+    {
+        $requestData = $request->all();
+        $requestData['updated_by'] = Auth::user()->name;
+
+        // Find the record by its ID
+        $news = News::find($id);
+        if ($news) {
+            // Update the record
+            $news->update($requestData);
+
+            return redirect()->route('news.index')
+                ->with('success', 'News updated successfully.');
+        }
+
+        return redirect()->route('news.index')
+            ->with('error', 'News not found.');
+    }
+
+    public function destroy($id)
+    {
+        $news = News::find($id);
+    
+        if($news) {
+            $news->delete();
+            return response()->json(['success' => true]);
+        } else {
+            return response()->json(['success' => false]);
+        }
     }
 }

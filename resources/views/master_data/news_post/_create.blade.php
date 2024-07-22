@@ -58,7 +58,6 @@
                                             <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Author</label>
                                                 <select class="form-select form-select-solid" name="author">
-                                                    'Abhishek Das','Ayesha Abid','Chaitali Sethi','Diksha Dubey','Prof. Himanshu Rai','V. Nichita','Supreet Kaur','Swati Badhan'
                                                     <option value="Abhishek Das" {{ old('type') == 'false' ? 'selected' : '' }}>Abhishek Das</option>
                                                     <option value="Ayesha Abid" {{ old('type') == 'true' ? 'selected' : '' }}>Ayesha Abid</option>
                                                     <option value="Chaitali Sethi" {{ old('type') == 'true' ? 'selected' : '' }}>Chaitali Sethi</option>

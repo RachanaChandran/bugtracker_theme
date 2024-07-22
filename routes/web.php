@@ -145,6 +145,8 @@ Route::middleware('auth')->group(function () {
     Route::get('create_news', [NewsController::class, 'create'])->name('create_news');
     Route::post('add_news', [NewsController::class, 'store'])->name('add_news');
     Route::get('edit_news/{id}', [NewsController::class, 'edit'])->name('edit_news');
+    Route::put('update_news/{id}', [NewsController::class, 'update'])->name('update_news');
+    Route::delete('news/destroy/{id}', [NewsController::class, 'destroy'])->name('news.destroy');
 
     // Logs pages
     Route::prefix('log')->name('log.')->group(function () {

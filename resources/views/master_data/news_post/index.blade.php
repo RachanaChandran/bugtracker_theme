@@ -135,6 +135,7 @@
                                             <td class="p-0 pb-3 w-50px text-center">
                                 <div class="d-flex justify-content-around">
                                 <a href="{{ route('edit_news', $news->id) }}" class="btn btn-light-primary font-weight-bold mr-2"> View </a>
+                                <a href="javascript:void(0)" data-id="{{ $news->id }}" class="btn btn-light-danger font-weight-bold delete-btn">Delete</a>
                                 </div>
                             </td>
                                             </td>
@@ -164,7 +165,8 @@
     </div>
     <!-- end::Card -->
     </div>
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
     <script>
         document.getElementById('mySearchInput').addEventListener('keyup', function() {
             var searchValue = this.value.toLowerCase();
@@ -184,6 +186,34 @@
                 }
             }
         });
+
+        $(document).ready(function() {
+        $('.delete-btn').click(function() {
+            var newsId = $(this).data('id');
+            var $row = $(this).closest('tr');
+
+            if (confirm('Are you sure to delete this news?')) {
+                $.ajax({
+                    url: "{{ route('news.destroy', '') }}/" + newsId,
+                    type: 'DELETE',
+                    data: {
+                        "_token": "{{ csrf_token() }}",
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $row.remove();
+                            alert('News deleted successfully.');
+                        } else {
+                            alert('Failed to delete the news.');
+                        }
+                    },
+                    error: function(response) {
+                        alert('Failed to delete the news.');
+                    }
+                });
+            }
+        });
+    });
     </script>
     
 </x-base-layout>
