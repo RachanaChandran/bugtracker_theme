@@ -45,6 +45,27 @@ class StoreNewsRequest extends FormRequest
                 'string',
                 Rule::unique('create_news', 'description')->ignore($this->route('news')) // Add unique validation
             ],
+
+            'video_url' => [
+                'required',
+                'string',
+                Rule::unique('create_news', 'video_url')->ignore($this->route('news')) // Add unique validation
+            ],
+
+            'source' => [
+                'required',
+                'string',
+                Rule::unique('create_news', 'source')->ignore($this->route('news')) // Add unique validation
+            ],
+
+            'schedule_date' => [
+                'required',
+                'date',
+            ],
+
+            'schedule_time' => [
+                'required',
+            ],
         ];
     
         return $rules;
@@ -55,11 +76,15 @@ class StoreNewsRequest extends FormRequest
             'language.required' => 'The language field is required.',
             'category.required' => 'The category field is required.',
             'author.required' => 'The author field is required.',
-            'minutes_to_read.required' => 'The Minutes to Read field is required.',
-            'title.required' => 'Title field is required.',
+            'author.unique' => 'Author name has already been added.',
+            'title.required' => 'The title field is required.',
             'title.unique' => 'Title name has already been added.',
             'description.required' => 'The description field is required.',
-            'description.unique' => 'description has already been added.',
+            'description.unique' => 'Description has already been added.',
+            'video_url.required' => 'The Video URL field is required.',
+            'video_url.unique' => 'Video URL has already been added.',
+            'source.required' => 'The source field is required.',
+            'source.unique' => 'Source has already been added.',
         ];
     }
     
