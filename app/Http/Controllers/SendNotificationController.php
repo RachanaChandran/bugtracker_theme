@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\SendNotification;
 use App\Models\User;
+use App\Models\Upload;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
@@ -28,14 +29,48 @@ class SendNotificationController extends Controller
             'app_type' => 'required',
             'title' => 'required|string|max:255',
             'discription' => 'required|string|max:1000',
+            'icon' => [
+                'required',
+                'image',
+                'mimes:jpeg,png,jpg,gif,svg',
+                'max:2048' // Max size in kilobytes (2MB)
+            ],
+            'icon.required' => 'The Upload Icon field is required.',
+            'icon.image' => 'The Upload Icon must be an image.',
+            'icon.mimes' => 'The Upload Icon must be a file of type: jpeg, png, jpg, gif, svg.',
+            'icon.max' => 'The Upload Icon may not be greater than 2MB.',
         ]);
+
 
         $sendNotification = new SendNotification([
             'notification_type' => $request->input('notification_type'),
             'app_type' => $request->input('app_type'),
             'title' => $request->input('title'),
             'discription' => $request->input('discription'),
+            'icon' => $request->input('icon'),
         ]);
+
+        if ($request->hasFile('icon')) {
+            $file = $request->file('icon');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $filePath = 'uploads/icons/' . $filename;
+
+            // Get the file size before moving it
+            $fileSize = $file->getSize();
+
+            // Move the file to the desired location
+            $file->move(public_path('uploads/icons'), $filename);
+
+            // Save to upload_master
+            $upload = new Upload();
+            $upload->name = $filename;
+            $upload->size = $fileSize;
+            $upload->type = $file->getClientMimeType();
+            $upload->path = $filePath;
+            $upload->ref_id = $sendNotification->id;
+            $upload->module = 'Send Notification';
+            $upload->save();
+        }
 
         $sendNotification->save();
 

@@ -284,7 +284,7 @@ return array(
                         'bullet' => '<span class="bullet bullet-dot"></span>',
                     ),
                     array(
-                        'title' => 'Push Notification',
+                        'title' => 'Notification Setting',
                         'path' => 'setting/push_notification',
                         'bullet' => '<span class="bullet bullet-dot"></span>',
                     ),
