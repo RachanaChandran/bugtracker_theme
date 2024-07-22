@@ -15,6 +15,7 @@ class SendNotification extends Model
         'app_type',
         'title',
         'discription',
+        'icon',
         'created_at',
         'created_by',
         'updated_at',
