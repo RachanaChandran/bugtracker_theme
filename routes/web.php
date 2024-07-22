@@ -151,6 +151,9 @@ Route::middleware('auth')->group(function () {
 
     //Language Master
     Route::resource('language_master', LanguageMasterController::class)->only(['index']);
+    Route::get('language_master/create', [LanguageMasterController::class, 'create'])->name('language_master.create');
+    Route::post('language_master/store', [LanguageMasterController::class, 'store'])->name('language_master.store');
+
     // Logs pages
     Route::prefix('log')->name('log.')->group(function () {
         Route::resource('system', SystemLogsController::class)->only(['index', 'destroy']);
