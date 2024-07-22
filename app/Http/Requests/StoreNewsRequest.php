@@ -30,9 +30,9 @@ class StoreNewsRequest extends FormRequest
 
             'author' => [
                 'required',
+                'string',
+                Rule::unique('create_news', 'author')->ignore($this->route('news')) // Add unique validation
             ],
-
-            'minutes_to_read' => 'required',
 
             'title' => [
                 'required',

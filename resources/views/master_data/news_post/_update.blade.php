@@ -58,27 +58,18 @@
                                         <div class="row g-9 mb-7">
                                             <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Author</label>
-                                                <select class="form-select form-select-solid" name="author">
-                                                    <option value="Abhishek Das" {{ old('type', $news->author) == 'Abhishek Das' ? 'selected' : '' }}>Abhishek Das</option>
-                                                    <option value="Ayesha Abid" {{ old('type', $news->author) == 'Ayesha Abid' ? 'selected' : '' }}>Ayesha Abid</option>
-                                                    <option value="Chaitali Sethi" {{ old('type', $news->author) == 'Chaitali Sethi' ? 'selected' : '' }}>Chaitali Sethi</option>
-                                                    <option value="Diksha Dubey" {{ old('type', $news->author) == 'Diksha Dubey' ? 'selected' : '' }}>Diksha Dubey</option>
-                                                    <option value="Prof. Himanshu Rai" {{ old('type', $news->author) == 'Prof. Himanshu Rai' ? 'selected' : '' }}>Prof. Himanshu Rai</option>
-                                                    <option value="V. Nichita" {{ old('type', $news->author) == 'V. Nichita' ? 'selected' : '' }}>V. Nichita</option>
-                                                    <option value="Supreet Kaur" {{ old('type', $news->author) == 'Supreet Kaur' ? 'selected' : '' }}>Supreet Kaur</option>
-                                                    <option value="Swati Badhan" {{ old('type', $news->author) == 'Swati Badhan' ? 'selected' : '' }}>Swati Badhan</option>
-                                                </select>
+                                                <input class="form-control form-control-solid" placeholder="Author" name="author" value="{{ old('author', $news->author) }}" />
                                                 @error('author')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 fv-row">
+                                            {{-- <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Minutes To Read</label>
                                                 <input type="number" min="1" class="form-control form-control-solid" placeholder="Minutes to Read" name="minutes_to_read" value="{{ old('minutes_to_read', $news->minutes_to_read) }}" />
                                                 @error('minutes_to_read')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
-                                            </div>
+                                            </div> --}}
                                         </div>
                                         <div class="row g-9 mb-7">
                                             <div class="col-md-12 fv-row">

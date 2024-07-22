@@ -57,27 +57,18 @@
                                         <div class="row g-9 mb-7">
                                             <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Author</label>
-                                                <select class="form-select form-select-solid" name="author">
-                                                    <option value="Abhishek Das" {{ old('type') == 'false' ? 'selected' : '' }}>Abhishek Das</option>
-                                                    <option value="Ayesha Abid" {{ old('type') == 'true' ? 'selected' : '' }}>Ayesha Abid</option>
-                                                    <option value="Chaitali Sethi" {{ old('type') == 'true' ? 'selected' : '' }}>Chaitali Sethi</option>
-                                                    <option value="Diksha Dubey" {{ old('type') == 'true' ? 'selected' : '' }}>Diksha Dubey</option>
-                                                    <option value="Prof. Himanshu Rai" {{ old('type') == 'true' ? 'selected' : '' }}>Prof. Himanshu Rai</option>
-                                                    <option value="V. Nichita" {{ old('type') == 'true' ? 'selected' : '' }}>V. Nichita</option>
-                                                    <option value="Supreet Kaur" {{ old('type') == 'true' ? 'selected' : '' }}>Supreet Kaur</option>
-                                                    <option value="Swati Badhan" {{ old('type') == 'true' ? 'selected' : '' }}>Swati Badhan</option>
-                                                </select>
+                                                <input class="form-control form-control-solid" placeholder="Author" name="author" value="{{ old('author') }}" />
                                                 @error('author')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 fv-row">
+                                            {{-- <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Minutes To Read</label>
                                                 <input type="number" min="1" class="form-control form-control-solid" placeholder="Minutes to Read" name="minutes_to_read" value="{{ old('minutes_to_read') }}" />
                                                 @error('minutes_to_read')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
-                                            </div>
+                                            </div> --}}
                                         </div>
                                         <div class="row g-9 mb-7">
                                             <div class="col-md-12 fv-row">

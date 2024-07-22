@@ -102,7 +102,6 @@
                             <th class="min-w-175px text-center">Language</th>
                             <th class="min-w-175px text-center">Category</th>
                             <th class="min-w-175px text-center">Auther</th>
-                            <th class="min-w-175px text-center">Minutes&nbsp;To&nbsp;Read</th>
                             <th class="min-w-175px text-center">Title</th>
                             <th class="min-w-175px text-center">Description</th>                            
                             <th class="min-w-175px text-center">Created&nbsp;At</th>
@@ -121,7 +120,6 @@
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->language }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->category }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->author }}</td>
-                                            <td class="p-0 pb-3 w-50px text-center">{{$news->minutes_to_read }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->title }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->description }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->created_at}}</td>

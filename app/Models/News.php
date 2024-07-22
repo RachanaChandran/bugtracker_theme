@@ -15,7 +15,6 @@ class News extends Model
         'language',
         'category',
         'author',
-        'minutes_to_read',
         'title',
         'description',
         'created_at',

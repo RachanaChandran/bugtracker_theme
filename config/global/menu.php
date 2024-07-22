@@ -258,7 +258,7 @@ return array(
                 'items' => array(
 
                     array(
-                        'title' => 'Create News',
+                        'title' => 'News',
                         'path' => 'newses',
                         'bullet' => '<span class="bullet bullet-dot"></span>',
                     ),

@@ -23,8 +23,7 @@ class UpdateNewsRequest extends FormRequest
         $rules = [
             'language' => 'required',
             'category' => 'required',
-            'author' => 'required',
-            'minutes_to_read' => 'required',
+            'author' => 'required|string',
             'title' => 'required|string',
             'description' => 'required|string',
         ];

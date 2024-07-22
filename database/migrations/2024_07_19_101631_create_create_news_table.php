@@ -17,8 +17,7 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->enum('language',['English','Hindi','Marathi'])->default('English');
             $table->enum('category',['Auto','Brand Story','Business','Entertainment','Events','Health','Politics','Sports'])->default('Auto');
-            $table->enum('author',['Abhishek Das','Ayesha Abid','Chaitali Sethi','Diksha Dubey','Prof. Himanshu Rai','V. Nichita','Supreet Kaur','Swati Badhan'])->default('Abhishek Das');
-            $table->integer('minutes_to_read');
+            $table->string('author');
             $table->string('title');
             $table->string('description');
             $table->string('created_by');
