@@ -65,9 +65,13 @@
                                             </div>
 
                                             <div class="col-md-6 fv-row">
-                                                <label class="required fs-6 fw-semibold mb-2">Title</label>
-                                                <input class="form-control form-control-solid" placeholder="Title" name="title" value="{{ old('title', $news->title) }}" />
-                                                @error('title')
+                                                <label class="required fs-6 fw-semibold mb-2">Type</label>
+                                                <select class="form-select form-select-solid" name="type">
+                                                    <option value="Image" {{ old('type', $news->type) == 'Image' ? 'selected' : '' }}>Image</option>
+                                                    <option value="Video" {{ old('type', $news->type) == 'Video' ? 'selected' : '' }}>Video</option>
+                                                    <option value="Text" {{ old('type', $news->type) == 'Text' ? 'selected' : '' }}>Text</option>
+                                                </select>
+                                                @error('type')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
@@ -85,6 +89,16 @@
                                                 <label class="required fs-6 fw-semibold mb-2">Description</label>
                                                 <textarea class="form-control form-control-solid" id="description" name="description">{{ old('description', $news->description) }}</textarea>
                                                 @error('description')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-9 mb-7">
+                                            <div class="col-md-12 fv-row">
+                                                <label class="required fs-6 fw-semibold mb-2">Title</label>
+                                                <input class="form-control form-control-solid" placeholder="Title" name="title" value="{{ old('title', $news->title) }}" />
+                                                @error('title')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
@@ -109,22 +123,14 @@
                                         </div>
                                         <div class="row g-9 mb-7">
                                             <div class="col-md-6 fv-row mb-3">
-                                                <label class="required fs-6 fw-semibold mb-2">Schedule Date</label>
-                                                <input type="date" class="form-control form-control-solid" name="schedule_date"
-                                                    value="{{ old('schedule_date', $news->schedule_date) }}" id="schedule_date" />
-                                                @error('schedule_date')
+                                                <label class="required fs-6 fw-semibold mb-2">Schedule Date & Time</label>
+                                                <input type="datetime-local" class="form-control form-control-solid" name="schedule_date_time"
+                                                    value="{{ old('schedule_date_time', $news->schedule_date_time) }}" id="schedule_date_time" />
+                                                @error('schedule_date_time')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div> 
 
-                                            <div class="col-md-6 fv-row mb-3">
-                                                <label class="required fs-6 fw-semibold mb-2">Schedule Time</label>
-                                                <input type="time" class="form-control form-control-solid" name="schedule_time"
-                                                    value="{{ old('schedule_time', $news->schedule_time) }}" id="schedule_time" />
-                                                @error('schedule_time')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
                                         </div>
                                         <div class="d-flex justify-content-end align-items-center mt-12">
                                             <!--begin::Button-->

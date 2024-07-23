@@ -29,9 +29,9 @@
                                             <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Language</label>
                                                 <select class="form-select form-select-solid" name="language">
-                                                    <option value="English" {{ old('type') == 'false' ? 'selected' : '' }}>English</option>
-                                                    <option value="Hindi" {{ old('type') == 'true' ? 'selected' : '' }}>Hindi</option>
-                                                    <option value="Marathi" {{ old('type') == 'true' ? 'selected' : '' }}>Marathi</option>
+                                                    <option value="English" {{ old('language') == 'false' ? 'selected' : '' }}>English</option>
+                                                    <option value="Hindi" {{ old('language') == 'true' ? 'selected' : '' }}>Hindi</option>
+                                                    <option value="Marathi" {{ old('language') == 'true' ? 'selected' : '' }}>Marathi</option>
                                                 </select>
                                                 @error('language')
                                                     <span class="text-danger">{{ $message }}</span>
@@ -40,14 +40,14 @@
                                             <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Category</label>
                                                 <select class="form-select form-select-solid" name="category">
-                                                    <option value="Auto" {{ old('type') == 'false' ? 'selected' : '' }}>Auto</option>
-                                                    <option value="Brand Story" {{ old('type') == 'true' ? 'selected' : '' }}>Brand Story</option>
-                                                    <option value="Business" {{ old('type') == 'true' ? 'selected' : '' }}>Business</option>
-                                                    <option value="Entertainment" {{ old('type') == 'true' ? 'selected' : '' }}>Entertainment</option>
-                                                    <option value="Events" {{ old('type') == 'true' ? 'selected' : '' }}>Events</option>
-                                                    <option value="Health" {{ old('type') == 'true' ? 'selected' : '' }}>Health</option>
-                                                    <option value="Politics" {{ old('type') == 'true' ? 'selected' : '' }}>Politics</option>
-                                                    <option value="Sports" {{ old('type') == 'true' ? 'selected' : '' }}>Sports</option>
+                                                    <option value="Auto" {{ old('category') == 'false' ? 'selected' : '' }}>Auto</option>
+                                                    <option value="Brand Story" {{ old('category') == 'true' ? 'selected' : '' }}>Brand Story</option>
+                                                    <option value="Business" {{ old('category') == 'true' ? 'selected' : '' }}>Business</option>
+                                                    <option value="Entertainment" {{ old('category') == 'true' ? 'selected' : '' }}>Entertainment</option>
+                                                    <option value="Events" {{ old('category') == 'true' ? 'selected' : '' }}>Events</option>
+                                                    <option value="Health" {{ old('category') == 'true' ? 'selected' : '' }}>Health</option>
+                                                    <option value="Politics" {{ old('category') == 'true' ? 'selected' : '' }}>Politics</option>
+                                                    <option value="Sports" {{ old('category') == 'true' ? 'selected' : '' }}>Sports</option>
                                                 </select>
                                                 @error('category')
                                                     <span class="text-danger">{{ $message }}</span>
@@ -64,9 +64,13 @@
                                             </div>
 
                                             <div class="col-md-6 fv-row">
-                                                <label class="required fs-6 fw-semibold mb-2">Title</label>
-                                                <input class="form-control form-control-solid" placeholder="Title" name="title" value="{{ old('title') }}" />
-                                                @error('title')
+                                                <label class="required fs-6 fw-semibold mb-2">Type</label>
+                                                <select class="form-select form-select-solid" name="type">
+                                                    <option value="Image" {{ old('type') == 'false' ? 'selected' : '' }}>Image</option>
+                                                    <option value="Video" {{ old('type') == 'true' ? 'selected' : '' }}>Video</option>
+                                                    <option value="Text" {{ old('type') == 'true' ? 'selected' : '' }}>Text</option>
+                                                </select>
+                                                @error('type')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
@@ -89,6 +93,15 @@
                                             </div>
                                         </div>
                                         <div class="row g-9 mb-7">
+                                            <div class="col-md-12 fv-row">
+                                                    <label class="required fs-6 fw-semibold mb-2">Title</label>
+                                                    <input class="form-control form-control-solid" placeholder="Title" name="title" value="{{ old('title') }}" />
+                                                    @error('title')
+                                                        <span class="text-danger">{{ $message }}</span>
+                                                    @enderror
+                                            </div>
+                                        </div>
+                                        <div class="row g-9 mb-7">
                                             <div class="col-md-6 fv-row">
                                                 <label class="required fs-6 fw-semibold mb-2">Video URL</label>
                                                 <input class="form-control form-control-solid" placeholder="Video URL" name="video_url" value="{{ old('video_url') }}" />
@@ -107,22 +120,13 @@
                                         </div>
                                         <div class="row g-9 mb-7">
                                             <div class="col-md-6 fv-row mb-3">
-                                                <label class="required fs-6 fw-semibold mb-2">Schedule Date</label>
-                                                <input type="date" class="form-control form-control-solid" name="schedule_date"
-                                                    value="{{ old('schedule_date') }}" id="schedule_date" />
-                                                @error('schedule_date')
+                                                <label class="required fs-6 fw-semibold mb-2">Schedule Date & Time</label>
+                                                <input type="datetime-local" class="form-control form-control-solid" name="schedule_date_time"
+                                                    value="{{ old('schedule_date_time') }}" id="schedule_date_time" />
+                                                @error('schedule_date_time')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div> 
-
-                                            <div class="col-md-6 fv-row mb-3">
-                                                <label class="required fs-6 fw-semibold mb-2">Schedule Time</label>
-                                                <input type="time" class="form-control form-control-solid" name="schedule_time"
-                                                    value="{{ old('schedule_time') }}" id="schedule_time" />
-                                                @error('schedule_time')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
                                         </div>
                                         <div class="d-flex justify-content-end align-items-center mt-12">
                                             <!--begin::Button-->

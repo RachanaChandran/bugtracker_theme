@@ -34,6 +34,10 @@ class StoreNewsRequest extends FormRequest
                 Rule::unique('create_news', 'author')->ignore($this->route('news')) // Add unique validation
             ],
 
+            'type' => [
+                'required',
+            ],
+
             'title' => [
                 'required',
                 'string',
@@ -58,12 +62,7 @@ class StoreNewsRequest extends FormRequest
                 Rule::unique('create_news', 'source')->ignore($this->route('news')) // Add unique validation
             ],
 
-            'schedule_date' => [
-                'required',
-                'date',
-            ],
-
-            'schedule_time' => [
+            'schedule_date_time' => [
                 'required',
             ],
         ];

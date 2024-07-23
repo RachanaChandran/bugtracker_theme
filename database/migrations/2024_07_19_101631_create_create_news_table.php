@@ -18,12 +18,12 @@ return new class extends Migration
             $table->enum('language',['English','Hindi','Marathi'])->default('English');
             $table->enum('category',['Auto','Brand Story','Business','Entertainment','Events','Health','Politics','Sports'])->default('Auto');
             $table->string('author');
+            $table->enum('type',['Image','Video','Text'])->default('Image');
             $table->string('title');
             $table->string('description');
             $table->string('video_url');
             $table->string('source');
-            $table->date('schedule_date');
-            $table->time('schedule_time');
+            $table->timestamp('schedule_date_time');
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();

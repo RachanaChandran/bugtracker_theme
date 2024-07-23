@@ -24,12 +24,12 @@ class UpdateNewsRequest extends FormRequest
             'language' => 'required',
             'category' => 'required',
             'author' => 'required|string',
+            'type' => 'required',
             'title' => 'required|string',
             'description' => 'required|string',
             'video_url' => 'required|string',
             'source' => 'required|string',
-            'schedule_date' => 'required|date',
-            'schedule_time' => 'required',
+            'schedule_date_time' => 'required',
         ];
 
         return $rules;
