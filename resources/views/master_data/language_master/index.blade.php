@@ -122,10 +122,7 @@
                                 <td class="p-0 pb-3 w-50px text-center">{{$language->updated_at}}</td>
                                 <td class="p-0 pb-3 w-50px text-center">
                                     <div class="d-flex justify-content-around">
-                                        <a href="{{ route('edit_role', $language->id) }}"
-                                            class="btn btn-light-primary font-weight-bold mr-2"> View </a>
-
-                                        <form action="{{ route('role.destroy', $language->id) }}" method="POST"
+                                        <form action="{{ route('language_master.destroy', $language->id) }}" method="POST"
                                             style="display: inline;">
                                             @csrf
                                             @method('DELETE')

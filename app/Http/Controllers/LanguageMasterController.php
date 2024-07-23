@@ -53,4 +53,22 @@ class LanguageMasterController extends Controller
         return redirect()->route('language_master.index')->with('success', 'language save successfully!');
     }
 
+    public function show(): View
+    {
+        return view('master_data.language_master.index', compact('parameter_master'));
+    }
+    /**
+     * Show the form for editing the specified resource.
+     */
+
+    public function destroy($id)
+    {
+        $languages = LanguageMaster::find($id);
+        if ($languages) {
+            $languages->delete();
+            return redirect()->route('language_master.index')->with('success', 'Language deleted successfully');
+        } else {
+            return redirect()->route('language_master.index')->with('error', 'Language not found');
+        }
+    }
 }
