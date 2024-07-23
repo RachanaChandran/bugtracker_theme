@@ -84,7 +84,8 @@
 
             <div class="d-flex justify-content-end">
                 <a href="{{ theme()->getPageUrl('language_master.create') }}" class="btn btn-primary align-self-center"
-                    style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add Language Master') }}</a>
+                    style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add New Language') }}</a>
+                    <!-- Add Language Master changed to Language Master New -->
             </div>
         </div>
 
