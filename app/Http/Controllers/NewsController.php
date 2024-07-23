@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
+use App\Models\LanguageMaster;
 use Spatie\Permission\Middlewares\PermissionMiddleware;
 use Illuminate\Support\Facades\Mail;
 
@@ -37,7 +38,9 @@ class NewsController extends Controller
 
     public function create(): View
     {
-        return view('master_data.news_post._create');
+          // Fetch all languages from LanguageMaster
+          $languages = LanguageMaster::all();
+        return view('master_data.news_post._create', compact('languages'));
     }
 
     public function store(StoreNewsRequest $request): RedirectResponse
