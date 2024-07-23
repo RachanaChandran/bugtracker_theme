@@ -1,121 +1,195 @@
 <x-base-layout>
     <style>
-        .error {
-            color: #f00 !important;
+        .btn-light-primary {
+            margin-left: 20px;
+        }
+
+        .btn:not(.btn-outline):not(.btn-dashed):not(.border-hover):not(.border-active):not(.btn-flush):not(.btn-icon) {
+            margin-right: 20px !important;
+        }
+
+        .dataTable tbody tr td {
+            padding: 0;
+            text-align: center !important;
+        }
+
+        .pb-3 {
+            padding-top: 0.75rem !important;
+        }
+
+        .min-w-175px {
+            min-width: 100px !important;
+        }
+
+        table.dataTable>thead>tr>th:not(.sorting_disabled) {
+            padding-right: 0;
+            padding-left: 0;
+            color: #1d0557;
+            /* Text color for th */
+            padding: 1rem 2rem;
+            /* Padding for th */
+        }
+
+        div.dataTables_wrapper div.dt-buttons {
+            float: right;
+        }
+
+        .btn.btn-secondary {
+            background-color: white !important;
+        }
+
+        .btn.btn-secondary:hover:not(.btn-active) {
+            color: #ffffff;
+            background-color: #1c0e40 !important;
+        }
+
+        ul.pagination {
+            float: right;
+        }
+
+        .excel-btn {
+            float: inline-end;
+            margin: -28px !important;
+        }
+
+        /* Add border to td */
+        table.dataTable th,
+        table.dataTable td {
+            border: 1px solid #EBEDF3;
+        }
+
+        .table> :not(:last-child)> :last-child>* {
+            border-bottom-color: #EBEDF3;
         }
     </style>
+
     <div class="card mb-5 mb-xl-10" id="kt_profile_details_view">
+        <!--begin::Card header-->
         @if (Session::has('success'))
             <div class="alert alert-success">{{ Session::get('success') }}</div>
+            <script>
+                setTimeout(function () {
+                    document.querySelector('.alert').remove();
+                }, 3000); // Remove the alert after 3 seconds
+            </script>
         @endif
-        @if (Session::has('danger'))
-            <div class="alert alert-danger">{{ Session::get('danger') }}</div>
+        @if (Session::has('error'))
+            <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
         <div class="card-header">
+            <!--begin::Card title-->
             <div class="card-title m-0">
                 <h3 class="fw-bolder m-0">{{ __('Send Notification') }}</h3>
             </div>
+
+
+
+            <!--begin::Action-->
+
         </div>
-        <div class="card">
-            <div class="card-body pt-6">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="card mb-5 mb-xl-10" id="kt_profile_details_view">
-                            <div class="card-body p-9">
-                                <form name="create_employee" action="{{ route('send_notification.store') }}"
-                                    method="POST" enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="py-2">
-                                        <div class="row g-9 mb-7">
-                                            <div class="col-md-6 fv-row">
-                                                <label class="required fs-6 fw-semibold mb-2">Notification Type</label>
-                                                <select class="form-select form-select-solid" name="notification_type">
-                                                    <option value="points" {{ old('notification_type') == 'points' ? 'selected' : '' }}>Points</option>
-                                                    <option value="news_published" {{ old('notification_type') == 'news_published' ? 'selected' : '' }}>
-                                                        News Published</option>
-                                                    <option value="both" {{ old('notification_type') == 'both' ? 'selected' : '' }}>Both</option>
-                                                </select>
-                                                @error('notification_type')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
-                                            <div class="col-md-6 fv-row">
-                                                <label class="required fs-6 fw-semibold mb-2">App Type</label>
-                                                <select class="form-select form-select-solid" name="app_type">
-                                                    <option value="android" {{ old('app_type') == 'android' ? 'selected' : '' }}>
-                                                        Android</option>
-                                                    <option value="ios" {{ old('app_type') == 'ios' ? 'selected' : '' }}>
-                                                        IOS
-                                                    </option>
-                                                    <option value="both" {{ old('app_type') == 'both' ? 'selected' : '' }}>Both
-                                                    </option>
-                                                </select>
-                                                @error('app_type')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="row g-9 mb-7">
-                                            <div class="col-md-6 fv-row">
-                                                <label class="required fs-6 fw-semibold mb-2">Title</label>
-                                                <input class="form-control form-control-solid" placeholder=""
-                                                    name="title" value="{{ old('title') }}" />
-                                                @error('title')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
-                                            <div class="col-md-6 fv-row">
-                                                <div class="custom-file">
-                                                    <label class="required fs-6 fw-semibold mb-2">Upload Iamge</label>
-                                                    <input type="file" accept="image/*"
-                                                        class="form-control form-control-solid custom-file-input"
-                                                        name="icon" placeholder="" id="customFile"
-                                                        value="{{ old('icon') }}" />
-                                                    @error('icon')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                        <div class="row g-9 mb-7">
-                                            <div class="col-md-12 fv-row">
-                                                <label class="required fs-6 fw-semibold mb-2">Description</label>
-                                                <textarea class="form-control form-control-solid" name="discription"
-                                                    rows="5">{{ old('discription') }}</textarea>
-                                                @error('discription')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
-                                        </div>
+        <!--begin::Card-->
+        <div class="card m-5 p-4">
 
-                                        <div class="d-flex justify-content-end align-items-center mt-12">
-                                            <button type="submit" class="btn btn-primary" id="kt_client_submit">
-                                                <span class="indicator-label">Send</span>
-                                            </button>
-                                        </div>
+            <div class="row mb-5 mb-xl-10">
+                <div class="d-flex align-items-center position-relative my-1 w-100">
+                    <input type="text" data-kt-fundcategories-table-filter="search"
+                        class="form-control form-control-solid w-250px ps-13" placeholder="Search" id="mySearchInput" />
+                    <a href="{{ theme()->getPageUrl('send_notification.create') }}" class="btn btn-primary ms-auto"
+                        style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add Notification') }}</a>
+                </div>
+            </div>
+
+            <div class="table-responsive signing_fees">
+                <table class="table dataTable " id="data-table">
+                    <!-- begin::Table head -->
+                    <thead>
+
+                        <tr class="fs-7 fw-bold text-gray-400 border-bottom-0">
+                            <th class="min-w-175px text-center">Id</th>
+                            <th class="min-w-175px text-center">Notification Type</th>
+                            <th class="min-w-175px text-center">App Type</th>
+                            <th class="min-w-175px text-center">Title</th>
+                            <th class="min-w-175px text-center">Discription</th>
+                            <th class="min-w-175px text-center">Created&nbsp;At</th>
+                            <th class="min-w-175px text-center">Updated&nbsp;At</th>
+                            <th class="min-w-175px text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <!-- end::Table head -->
+                    <!-- begin::Table body -->
+                    <tbody>
+                        @foreach ($sendNotifications as $sendNotification)
+                            <tr>
+                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->id }}</td>
+                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->notification_type}}</td>
+                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->app_type}}</td>
+                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->title}}</td>
+                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->discription}}</td>
+                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->created_at }}</td>
+                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->updated_at }}</td>
+                                <td class="p-2 pb-3 text-center">
+                                    <div class="d-flex justify-content-evenly gap-5">
+
+                                        <form action="{{ route('send_notification.destroy', $sendNotification->id) }}"
+                                            method="POST" class="d-inline delete-form">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                class="btn btn-light-danger font-weight-bold delete-btn">Delete</button>
+                                        </form>
                                     </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                    <!-- end::Table body -->
+                </table>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col d-flex justify-content-start">
+                    <form id="rowsPerPageForm" action="{{ route('send_notification.index') }}" method="GET">
+                        <select name="per_page" id="per_page" class="form-select"
+                            onchange="document.getElementById('rowsPerPageForm').submit()">
+
+                            <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10</option>
+                            <option value="30" {{ $perPage == 30 ? 'selected' : '' }}>30</option>
+                            <option value="50" {{ $perPage == 50 ? 'selected' : '' }}>50</option>
+                            <option value="100" {{ $perPage == 100 ? 'selected' : '' }}>100</option>
+                        </select>
+                    </form>
+                </div>
+                <div class="col d-flex justify-content-end">
+                    {{$sendNotifications->appends(['per_page' => $perPage])->links('pagination::bootstrap-4') }}
                 </div>
             </div>
         </div>
+        <!-- end::Card body -->
+
+    </div>
+    <!-- end::Card -->
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', (event) => {
-            setTimeout(function () {
-                let successAlert = document.getElementById('success-alert');
-                if (successAlert) {
-                    successAlert.style.display = 'none';
+        document.getElementById('mySearchInput').addEventListener('keyup', function () {
+            var searchValue = this.value.toLowerCase();
+            var table = document.getElementById('data-table');
+            var rows = table.getElementsByTagName('tr');
+
+            for (var i = 1; i < rows.length; i++) {
+                var cells = rows[i].getElementsByTagName('td');
+                var rowText = '';
+                for (var j = 0; j < cells.length; j++) {
+                    rowText += cells[j].textContent.toLowerCase();
                 }
-                let dangerAlert = document.getElementById('danger-alert');
-                if (dangerAlert) {
-                    dangerAlert.style.display = 'none';
+                if (rowText.includes(searchValue)) {
+                    rows[i].style.display = '';
+                } else {
+                    rows[i].style.display = 'none';
                 }
-            }, 3000);
+            }
         });
     </script>
+
 </x-base-layout>
