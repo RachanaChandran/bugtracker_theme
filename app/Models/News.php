@@ -21,6 +21,8 @@ class News extends Model
         'video_url',
         'source',
         'schedule_date_time',
+        'location_latitude',
+        'location_longitude',
         'created_at',
         'created_by',
         'updated_at',

@@ -62,9 +62,9 @@ class StoreNewsRequest extends FormRequest
                 Rule::unique('create_news', 'source')->ignore($this->route('news')) // Add unique validation
             ],
 
-            'schedule_date_time' => [
-                'required',
-            ],
+            'schedule_date_time' => 'required',
+            'location_latitude' => 'required|numeric',
+            'location_longitude' => 'required|numeric',
         ];
     
         return $rules;

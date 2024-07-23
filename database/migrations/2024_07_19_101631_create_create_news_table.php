@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('video_url');
             $table->string('source');
             $table->timestamp('schedule_date_time');
+            $table->decimal('location_latitude', 10, 7);
+            $table->decimal('location_longitude', 10, 7);
             $table->string('created_by');
             $table->string('updated_by')->nullable();
             $table->timestamps();

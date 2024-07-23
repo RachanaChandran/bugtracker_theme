@@ -107,7 +107,9 @@
                             <th class="min-w-175px text-center">Description</th>
                             <th class="min-w-175px text-center">Video&nbsp;Url</th>
                             <th class="min-w-175px text-center">Source</th>
-                            <th class="min-w-175px text-center">Schedule&nbsp;Date&nbsp;&&nbsp;Time</th>                         
+                            <th class="min-w-175px text-center">Schedule&nbsp;Date&nbsp;&&nbsp;Time</th>    
+                            <th class="min-w-175px text-center">Location Latitude</th>
+                            <th class="min-w-175px text-center">Location Longitude</th>                     
                             <th class="min-w-175px text-center">Created&nbsp;At</th>
                             <th class="min-w-175px text-center">Updated&nbsp;At</th>
                             <th class="min-w-175px text-center">Created&nbsp;By</th>
@@ -129,6 +131,9 @@
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->description }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->video_url }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->source }}</td>
+                                            <td class="p-0 pb-3 w-50px text-center">{{$news->schedule_date_time }}</td>
+                                            <td class="p-0 pb-3 w-50px text-center">{{$news->location_latitude }}</td>
+                                            <td class="p-0 pb-3 w-50px text-center">{{$news->location_longitude }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->schedule_date_time }}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->created_at}}</td>
                                             <td class="p-0 pb-3 w-50px text-center">{{$news->updated_at}}</td>
