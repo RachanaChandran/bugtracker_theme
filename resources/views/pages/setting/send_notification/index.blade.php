@@ -66,15 +66,15 @@
     <div class="card mb-5 mb-xl-10" id="kt_profile_details_view">
         <!--begin::Card header-->
         @if (Session::has('success'))
-            <div class="alert alert-success">{{ Session::get('success') }}</div>
-            <script>
-                setTimeout(function () {
-                    document.querySelector('.alert').remove();
-                }, 3000); // Remove the alert after 3 seconds
-            </script>
+        <div class="alert alert-success">{{ Session::get('success') }}</div>
+        <script>
+            setTimeout(function() {
+                document.querySelector('.alert').remove();
+            }, 3000); // Remove the alert after 3 seconds
+        </script>
         @endif
         @if (Session::has('error'))
-            <div class="alert alert-danger">{{ Session::get('error') }}</div>
+        <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
         <div class="card-header">
             <!--begin::Card title-->
@@ -93,10 +93,8 @@
 
             <div class="row mb-5 mb-xl-10">
                 <div class="d-flex align-items-center position-relative my-1 w-100">
-                    <input type="text" data-kt-fundcategories-table-filter="search"
-                        class="form-control form-control-solid w-250px ps-13" placeholder="Search" id="mySearchInput" />
-                    <a href="{{ theme()->getPageUrl('send_notification.create') }}" class="btn btn-primary ms-auto"
-                        style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add Notification') }}</a>
+                    <input type="text" data-kt-fundcategories-table-filter="search" class="form-control form-control-solid w-250px ps-13" placeholder="Search" id="mySearchInput" />
+                    <a href="{{ theme()->getPageUrl('send_notification.create') }}" class="btn btn-primary ms-auto" style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add Notification') }}</a>
                 </div>
             </div>
 
@@ -120,59 +118,58 @@
                     <!-- begin::Table body -->
                     <tbody>
                         @foreach ($sendNotifications as $sendNotification)
-                            <tr>
-                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->id }}</td>
-                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->notification_type}}</td>
-                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->app_type}}</td>
-                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->title}}</td>
-                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->discription}}</td>
-                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->created_at }}</td>
-                                <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->updated_at }}</td>
-                                <td class="p-2 pb-3 text-center">
-                                    <div class="d-flex justify-content-evenly gap-5">
+                        <tr>
+                            <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->id }}</td>
+                            <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->notification_type}}</td>
+                            <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->app_type}}</td>
+                            <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->title}}</td>
+                            <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->discription}}</td>
+                            <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->created_at }}</td>
+                            <td class="p-2 pb-3 w-50px text-center">{{$sendNotification->updated_at }}</td>
+                            <td class="p-2 pb-3 text-center">
+                                <div class="d-flex justify-content-evenly gap-5">
 
-                                        <form action="{{ route('send_notification.destroy', $sendNotification->id) }}"
-                                            method="POST" class="d-inline delete-form">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                class="btn btn-light-danger font-weight-bold delete-btn">Delete</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
+                                    <form action="{{ route('send_notification.destroy', $sendNotification->id) }}" method="POST" class="d-inline delete-form">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-light-danger font-weight-bold delete-btn">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
                         @endforeach
                     </tbody>
                     <!-- end::Table body -->
                 </table>
             </div>
 
-            <div class="row mt-5">
-                <div class="col d-flex justify-content-start">
-                    <form id="rowsPerPageForm" action="{{ route('send_notification.index') }}" method="GET">
-                        <select name="per_page" id="per_page" class="form-select"
-                            onchange="document.getElementById('rowsPerPageForm').submit()">
 
-                            <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10</option>
-                            <option value="30" {{ $perPage == 30 ? 'selected' : '' }}>30</option>
-                            <option value="50" {{ $perPage == 50 ? 'selected' : '' }}>50</option>
-                            <option value="100" {{ $perPage == 100 ? 'selected' : '' }}>100</option>
-                        </select>
-                    </form>
-                </div>
-                <div class="col d-flex justify-content-end">
-                    {{$sendNotifications->appends(['per_page' => $perPage])->links('pagination::bootstrap-4') }}
-                </div>
-            </div>
         </div>
         <!-- end::Card body -->
 
     </div>
     <!-- end::Card -->
+
+    <div class="row mt-5">
+        <div class="col d-flex justify-content-start">
+            <form id="rowsPerPageForm" action="{{ route('send_notification.index') }}" method="GET">
+                <select name="per_page" id="per_page" class="form-select" onchange="document.getElementById('rowsPerPageForm').submit()">
+
+                    <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10</option>
+                    <option value="30" {{ $perPage == 30 ? 'selected' : '' }}>30</option>
+                    <option value="50" {{ $perPage == 50 ? 'selected' : '' }}>50</option>
+                    <option value="100" {{ $perPage == 100 ? 'selected' : '' }}>100</option>
+                </select>
+            </form>
+        </div>
+        <div class="col d-flex justify-content-end">
+            {{$sendNotifications->appends(['per_page' => $perPage])->links('pagination::bootstrap-4') }}
+        </div>
+    </div>
     </div>
 
     <script>
-        document.getElementById('mySearchInput').addEventListener('keyup', function () {
+        document.getElementById('mySearchInput').addEventListener('keyup', function() {
             var searchValue = this.value.toLowerCase();
             var table = document.getElementById('data-table');
             var rows = table.getElementsByTagName('tr');
