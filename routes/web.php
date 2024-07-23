@@ -114,7 +114,9 @@ Route::middleware('auth')->group(function () {
         Route::post('push_notification/store', [PushNotificationController::class, 'store'])->name('push_notification.store');
         // Send Notification
         Route::get('send_notification', [SendNotificationController::class, 'index'])->name('send_notification.index');
+        Route::get('send_notification/create', [SendNotificationController::class, 'create'])->name('send_notification.create');
         Route::post('send_notification/store', [SendNotificationController::class, 'store'])->name('send_notification.store');
+        Route::delete('send_notification/destroy/{id}', [SendNotificationController::class, 'destroy'])->name('send_notification.destroy');
 
     });
 
