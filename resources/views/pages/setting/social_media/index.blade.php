@@ -145,8 +145,13 @@
                     <!-- end::Table body -->
                 </table>
             </div>
+        </div>
+        <!-- end::Card body -->
 
-            <div class="row mt-5">
+    </div>
+    <!-- end::Card -->
+     
+    <div class="row mt-5">
                 <div class="col d-flex justify-content-start">
                     <form id="rowsPerPageForm" action="{{ route('social_media.index') }}" method="GET">
                         <select name="per_page" id="per_page" class="form-select"
@@ -163,11 +168,6 @@
                     {{  $socials->appends(['per_page' => $perPage])->links('pagination::bootstrap-4') }}
                 </div>
             </div>
-        </div>
-        <!-- end::Card body -->
-
-    </div>
-    <!-- end::Card -->
     </div>
 
     <script>
