@@ -127,6 +127,16 @@
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div> 
+
+                                            <div class="col-md-6 fv-row mb-3">
+                                                <label class="required fs-6 fw-semibold mb-2">Location</label>
+                                                <input type="text" class="form-control form-control-solid" id="location" placeholder="Enter location"/>
+                                                <input type="hidden" id="location_latitude" name="location_latitude"/>
+                                                <input type="hidden" id="location_longitude" name="location_longitude"/>
+                                                @error('location')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
                                         </div>
                                         <div class="d-flex justify-content-end align-items-center mt-12">
                                             <!--begin::Button-->
@@ -148,7 +158,25 @@
         </div>
     </div>
     <script src="https://cdn.ckeditor.com/4.16.2/standard/ckeditor.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDX1S8UK9IYnXcgOnEvwqSffEFh3NGvLiU&libraries=places"></script>
     <script>
         CKEDITOR.replace('description');
+
+        function initialize() {
+            var input = document.getElementById('location');
+            var autocomplete = new google.maps.places.Autocomplete(input);
+            autocomplete.addListener('place_changed', function() {
+                var place = autocomplete.getPlace();
+                if (!place.geometry) {
+                    window.alert("No details available for input: '" + place.name + "'");
+                    return;
+                }
+                
+                document.getElementById('location_latitude').value = place.geometry.location.lat();
+                document.getElementById('location_longitude').value = place.geometry.location.lng();
+            });
+        }
+
+        google.maps.event.addDomListener(window, 'load', initialize);
     </script>
 </x-base-layout>
