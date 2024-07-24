@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('create_news', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->enum('language',['English','Hindi','Marathi'])->default('English');
+            $table->string('language');
             $table->enum('category',['Auto','Brand Story','Business','Entertainment','Events','Health','Politics','Sports'])->default('Auto');
             $table->string('author');
             $table->enum('type',['Image','Video','Text'])->default('Image');

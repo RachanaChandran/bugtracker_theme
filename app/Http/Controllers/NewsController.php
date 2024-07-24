@@ -47,6 +47,7 @@ class NewsController extends Controller
     public function store(StoreNewsRequest $request): RedirectResponse
     {
         $requestData = $request->all();
+        \Log::info($requestData); // Log the request data for debugging
         $requestData['created_by'] = Auth::user()->name;
         $news = News::create($requestData);
 
