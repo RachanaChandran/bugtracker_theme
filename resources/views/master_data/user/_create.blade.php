@@ -46,7 +46,7 @@
                                                     aria-describedby="name" value="{{ old('first_name') }}"
                                                     name="first_name" placeholder="First Name">
                                                 @error('first_name')
-                                                    <span class="text-danger">please enter first name</span>
+                                                    <span class="text-danger">{{$message}}</span>
                                                 @enderror
                                             </div>
                                         </div>
@@ -56,7 +56,7 @@
                                                 <input type="text" class="form-control" id="last_name"
                                                     aria-describedby="name" name="last_name" placeholder="Last Name">
                                                 @error('last_name')
-                                                    <span class="error">Please enter last name</span>
+                                                    <span class="error">{{$message}}</span>
                                                 @enderror
                                             </div>
                                         </div>

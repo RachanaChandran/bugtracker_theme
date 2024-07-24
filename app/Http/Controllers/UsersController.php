@@ -70,11 +70,16 @@ class UsersController extends Controller
     {
         //return $request;      
         $request->validate([
-            'first_name' => 'required',
-            'last_name' => 'required',
+            'first_name' => ['required', 'regex:/^[a-zA-Z]+$/'],
+            'last_name' => ['required', 'regex:/^[a-zA-Z]+$/'],
             'email' => 'required|email|unique:users,email', // Check uniqueness in the "users" table for the "email" column
             'password' => 'required',
             'role_id' => 'required',
+        ], [
+            'first_name.required' => 'The first name field is required.',
+            'first_name.regex' => 'The first name may only contain letters.',
+            'last_name.required' => 'The last name field is required.',
+            'last_name.regex' => 'The last name may only contain letters.',
         ]);
 
         $checkemail = User::where('email', $request->email)->get();
