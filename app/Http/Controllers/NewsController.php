@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 use App\Models\LanguageMaster;
+use App\Models\Upload;
 use Spatie\Permission\Middlewares\PermissionMiddleware;
 use Illuminate\Support\Facades\Mail;
 
@@ -45,10 +46,35 @@ class NewsController extends Controller
 
     public function store(StoreNewsRequest $request): RedirectResponse
     {
-        //dd($request->all());
         $requestData = $request->all();
         $requestData['created_by'] = Auth::user()->name;
-        News::create($requestData);
+        $news = News::create($requestData);
+
+        // Handle multiple file uploads
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $file) {
+                // Ensure the file was uploaded correctly
+                if ($file->isValid()) {
+                    $filename = time() . '_' . $file->getClientOriginalName();
+                    $filePath = 'uploads/icons/' . $filename;
+                    $file->move(public_path('uploads/icons'), $filename);  // Save file in 'public/uploads/icons' directory
+                    
+                    // Get the file size after moving it
+                    $fileSize = filesize(public_path('uploads/icons/' . $filename));
+                    
+                    $upload = new Upload();
+                    $upload->name = $filename;
+                    $upload->size = $fileSize; // Use the previously obtained file size
+                    $upload->type = $file->getClientMimeType();
+                    $upload->path = $filePath;
+                    $upload->ref_id = $news->id;
+                    $upload->module = 'News';
+                    $upload->save();
+                } else {
+                    return redirect()->back()->withErrors(['images' => 'File upload failed. Please try again.']);
+                }
+            }
+        }
 
         return redirect()->route('news.index')
             ->with('success', 'News created successfully.');

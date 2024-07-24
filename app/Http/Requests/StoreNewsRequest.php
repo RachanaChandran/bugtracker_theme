@@ -65,6 +65,8 @@ class StoreNewsRequest extends FormRequest
             'schedule_date_time' => 'required',
             'location_latitude' => 'required|numeric',
             'location_longitude' => 'required|numeric',
+            'images' => 'required',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048', // max size 2MB per image
         ];
     
         return $rules;

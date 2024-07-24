@@ -22,7 +22,7 @@
                     <div class="col-md-12">
                         <div class="card mb-5 mb-xl-10" id="kt_profile_details_view">
                             <div class="card-body p-9">
-                                <form name="create_employee" action="{{ url('add_news') }}" method="POST">
+                                <form name="create_employee" action="{{ url('add_news') }}" method="POST" enctype="multipart/form-data">
                                     @csrf
                                     <div class="py-2">
                                         <div class="row g-9 mb-7">
@@ -154,6 +154,17 @@
                                                 @enderror
                                             </div>
                                         </div>
+
+                                        <div class="row g-9 mb-7">
+                                            <div class="col-md-6 fv-row">
+                                                <label class="required fs-6 fw-semibold mb-2">Upload Multiple Images</label>
+                                                <input type="file" accept="image/*" class="form-control form-control-solid custom-file-input" name="images[]" id="customFile" multiple value="{{ old('images') }}"/>
+                                                @error('images')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        
                                         <div class="d-flex justify-content-end align-items-center mt-12">
                                             <!--begin::Button-->
                                             <a href="{{ route('news.index') }}"
