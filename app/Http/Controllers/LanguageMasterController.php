@@ -41,7 +41,7 @@ class LanguageMasterController extends Controller
     {
         // Validate the request data
         $validatedData = $request->validate([
-            'language' => 'required',
+            'language' => 'required|unique:language_master,language',
         ]);
 
         // Create a new push notification setting
