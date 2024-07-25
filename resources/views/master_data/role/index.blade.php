@@ -66,15 +66,15 @@
     <div class="card mb-5 mb-xl-10" id="kt_profile_details_view">
         <!--begin::Card header-->
         @if (Session::has('success'))
-            <div class="alert alert-success">{{ Session::get('success') }}</div>
-            <script>
-                setTimeout(function () {
-                    document.querySelector('.alert').remove();
-                }, 3000); // Remove the alert after 3 seconds
-            </script>
+        <div class="alert alert-success">{{ Session::get('success') }}</div>
+        <script>
+            setTimeout(function() {
+                document.querySelector('.alert').remove();
+            }, 3000); // Remove the alert after 3 seconds
+        </script>
         @endif
         @if (Session::has('error'))
-            <div class="alert alert-danger">{{ Session::get('error') }}</div>
+        <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
         <div class="card-header cursor-pointer">
             <!--begin::Card title-->
@@ -87,10 +87,8 @@
         <div class="card m-5 p-4">
             <div class="row mb-5 mb-xl-10">
                 <div class="d-flex align-items-center position-relative my-1 w-100">
-                    <input type="text" data-kt-fundcategories-table-filter="search"
-                        class="form-control form-control-solid w-250px ps-13" placeholder="Search" id="mySearchInput" />
-                    <a href="{{ theme()->getPageUrl('create_role') }}" class="btn btn-primary ms-auto"
-                        style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add Role') }}</a>
+                    <input type="text" data-kt-fundcategories-table-filter="search" class="form-control form-control-solid w-250px ps-13" placeholder="Search" id="mySearchInput" />
+                    <a href="{{ theme()->getPageUrl('create_role') }}" class="btn btn-primary ms-auto" style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add Role') }}</a>
 
                 </div>
             </div>
@@ -112,28 +110,25 @@
                     <!-- begin::Table body -->
                     <tbody class="fixed">
                         @foreach($identities as $identity)
-                            <tr>
-                                <td class="p-0 pb-3 w-50px text-center">{{$identity->id}}</td>
-                                <td class="p-0 pb-3 w-50px text-center">{{$identity->name }}</td>
-                                <td class="p-0 pb-3 w-50px text-center">{{$identity->guard_name }}</td>
-                                <td class="p-0 pb-3 w-50px text-center">{{$identity->created_at}}</td>
-                                <!-- <td class="p-0 pb-3 w-50px text-center">{{$identity->updated_at}}</td> -->
-                                <td class="p-0 pb-3 w-50px text-center">
-                                    <div class="d-flex justify-content-around">
-                                        <a href="{{ route('edit_role', $identity->id) }}"
-                                            class="btn btn-light-primary font-weight-bold mr-2"> View </a>
+                        <tr>
+                            <td class="p-0 pb-3 w-50px text-center">{{$identity->id}}</td>
+                            <td class="p-0 pb-3 w-50px text-center">{{$identity->name }}</td>
+                            <td class="p-0 pb-3 w-50px text-center">{{$identity->guard_name }}</td>
+                            <td class="p-0 pb-3 w-50px text-center">{{$identity->created_at}}</td>
+                            <!-- <td class="p-0 pb-3 w-50px text-center">{{$identity->updated_at}}</td> -->
+                            <td class="p-0 pb-3 w-50px text-center">
+                                <div class="d-flex justify-content-around">
+                                    <a href="{{ route('edit_role', $identity->id) }}" class="btn btn-light-primary font-weight-bold mr-2"> View </a>
 
-                                        <form action="{{ route('role.destroy', $identity->id) }}" method="POST"
-                                            style="display: inline;">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-light-danger font-weight-bold mr-2"
-                                                onclick="return confirm('Are you sure to delete this record?')">Delete</button>
-                                        </form>
-                                    </div>
-                                </td>
-                                </td>
-                            </tr>
+                                    <form action="{{ route('role.destroy', $identity->id) }}" method="POST" id="delete-form-{{ $identity->id }}" style="display: inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-light-danger font-weight-bold mr-2" onclick="return handleDelete(event, '{{ $identity->id }}')">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                            </td>
+                        </tr>
                         @endforeach
                     </tbody>
                     <!-- end::Table body -->
@@ -145,7 +140,7 @@
     <!-- end::Card -->
     </div>
     <script>
-        document.getElementById('mySearchInput').addEventListener('keyup', function () {
+        document.getElementById('mySearchInput').addEventListener('keyup', function() {
             var searchValue = this.value.toLowerCase();
             var table = document.getElementById('data-table');
             var rows = table.getElementsByTagName('tr');
@@ -163,5 +158,16 @@
                 }
             }
         });
+
+        function handleDelete(event, id) {
+            event.preventDefault(); // Prevent the form from submitting immediately
+            var form = document.getElementById('delete-form-' + id);
+
+            if (confirm('Are you sure you want to delete this record?')) {
+                form.submit();
+            } else {
+                location.reload();
+            }
+        }
     </script>
 </x-base-layout>
