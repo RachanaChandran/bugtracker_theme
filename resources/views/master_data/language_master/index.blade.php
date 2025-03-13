@@ -79,7 +79,7 @@
         <div class="card-header">
             <!--begin::Card title-->
             <div class="card-title m-0">
-                <h3 class="fw-bolder m-0">{{ __('Language Master') }}</h3>
+                <h3 class="fw-bolder m-0">{{ __('Language Master-A') }}</h3>
             </div>
 
             <div class="d-flex justify-content-end">
