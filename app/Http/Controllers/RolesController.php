@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use Illuminate\Http\Request;
 use App\DataTables\Master\RoleDataTable;
+use App\Models\User;
 use Spatie\Permission\Models\Permission;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -105,7 +106,7 @@ class RolesController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int  $iduhyj
      *
      * @return \Illuminate\Http\Response
      */
@@ -151,7 +152,7 @@ class RolesController extends Controller
         $role->guard_name = 'web';
         $input = $request->except(['permissions']);
         $role->fill($input)->save();
-
+        
         // Update role permissions
         if ($request->permissions <> '') {
             // Sync permissions in role_has_permissions table

@@ -14,12 +14,12 @@ class CreateCustomerTable extends Migration
             $table->string('last_name');
             $table->string('contact');
             $table->string('email');
-            $table->enum('gender',['Male', 'Female', 'Other']);
-            $table->enum('blood_group', ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']);
-            $table->date('dob');
-            $table->string('created_by');
-            $table->string('updated_by')->nullable();
-            $table->timestamps();
+            // $table->enum('gender',['Male', 'Female', 'Other']);
+            // $table->enum('blood_group', ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']);
+            // $table->date('dob');
+            // $table->string('created_by');
+            // $table->string('updated_by')->nullable();
+            // $table->timestamps();
         });
     }
 

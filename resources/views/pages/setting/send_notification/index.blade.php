@@ -68,11 +68,12 @@
         @if (Session::has('success'))
         <div class="alert alert-success">{{ Session::get('success') }}</div>
         <script>
-            setTimeout(function() {
+            setTimeout(function() { 
                 document.querySelector('.alert').remove();
             }, 3000); // Remove the alert after 3 seconds
         </script>
         @endif
+        
         @if (Session::has('error'))
         <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif

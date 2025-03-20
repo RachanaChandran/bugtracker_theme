@@ -94,20 +94,20 @@
             <!--begin::Card title-->
             <div class="card-title m-0 d-flex justify-content-between">
                 <div>
-                    <h3 class="fw-bolder m-0">{{ __('Customer') }}</h3>
+                    <h3 class="fw-bolder m-0">{{ __('User') }}</h3>
                 </div>
 
                 <div>
-                    <a href="{{ route('profile.create') }}" class="btn btn-primary ms-auto"
+                    {{-- <a href="{{ route('profile.create') }}" class="btn btn-primary ms-auto"
                         style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Add Customer') }}</a>
                     <a href="{{ route('profile.trash') }}" class="btn btn-primary ms-auto"
-                        style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Deleated Customers') }}</a>
+                        style="padding: calc(0.775rem + 1px) calc(1.5rem + 1px) !important;">{{ __('Deleted Customers') }}</a> --}}
                     <a href="javascript:void(0)" id="exportButton" class="btn btn-primary">
                         Export
                     </a>
                 </div>
             </div>
-            <div>
+            {{-- <div>
                 <div class="row mb-xl-3">
                     <form id="filterForm" action="{{ route('profile.index') }}" method="GET">
                         <div class="col-md-2 form-group position-relative">
@@ -157,7 +157,7 @@
                         </div>
                     </form>
                 </div>
-            </div>
+            </div> --}}
             <!--end::Card title-->
         </div>
 
@@ -178,14 +178,14 @@
                             <th class="min-w-175px text-center">Name</th>
                             <th class="min-w-175px text-center">Email</th>
                             <th class="min-w-175px text-center">Mobile</th>
-                            <th class="min-w-175px text-center">Gender</th>
+                            {{-- <th class="min-w-175px text-center">Gender</th>
                             <th class="min-w-175px text-center">Blood&nbsp;Group</th>
                             <th class="min-w-175px text-center">DOB</th>
                             <th class="min-w-175px text-center">Created at</th>
                             <th class="min-w-175px text-center">Updated at</th>
                             <th class="min-w-175px text-center">Created by</th>
                             <th class="min-w-175px text-center">Updated by</th>
-                            <th class="min-w-175px text-center">Action</th>
+                            <th class="min-w-175px text-center">Action</th> --}}
                         </tr>
                     </thead>
                     <!-- end::Table head -->
@@ -198,7 +198,7 @@
                                     {{ $identity->last_name }}</td>
                                 <td class="p-0 pb-3 w-50px text-center">{{ $identity->email }}</td>
                                 <td class="p-0 pb-3 w-50px text-center">{{ $identity->contact }}</td>
-                                <td class="p-0 pb-3 w-50px text-center">{{ $identity->gender }}</td>
+                                {{-- <td class="p-0 pb-3 w-50px text-center">{{ $identity->gender }}</td>
                                 <td class="p-0 pb-3 w-50px text-center">{{ $identity->blood_group }}</td>
                                 <td class="p-0 pb-3 w-50px text-center">{{ $identity->dob }}</td>
                                 <td class="p-0 pb-3 w-50px text-center">{{ $identity->created_at }}</td>
@@ -214,8 +214,8 @@
                                     <td class="p-0 pb-3 w-50px text-center">-</td>
                                 @else
                                     <td class="p-0 pb-3 w-50px text-center">{{ $identity->updated_by }}</td>
-                                @endif
-                                <td class="p-0 pb-3 text-center">
+                                @endif --}}
+                                {{-- <td class="p-0 pb-3 text-center">
                                     <div class="d-flex justify-content-evenly gap-5">
                                         <a href="{{ route('profile.edit', $identity->id) }}"
                                             class="btn btn-light-primary font-weight-bold">
@@ -224,7 +224,7 @@
                                         <a href="javascript:void(0)" data-id="{{ $identity->id }}"
                                             class="btn btn-light-danger font-weight-bold delete-btn">Delete</a>
                                     </div>
-                                </td>
+                                </td> --}}
                             </tr>
                         @endforeach
                     </tbody>
@@ -256,33 +256,33 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-    $(document).ready(function() {
-        $('.delete-btn').click(function() {
-            var identityId = $(this).data('id');
-            var $row = $(this).closest('tr');
+    // $(document).ready(function() {
+    //     $('.delete-btn').click(function() {
+    //         var identityId = $(this).data('id');
+    //         var $row = $(this).closest('tr');
 
-            if (confirm('Are you sure to delete this record?')) {
-                $.ajax({
-                    url: "{{ route('profile.destroy', '') }}/" + identityId,
-                    type: 'DELETE',
-                    data: {
-                        "_token": "{{ csrf_token() }}",
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $row.remove();
-                            alert('Record deleted successfully.');
-                        } else {
-                            alert('Failed to delete the record.');
-                        }
-                    },
-                    error: function(response) {
-                        alert('Failed to delete the record.');
-                    }
-                });
-            }
-        });
-    });
+    //         if (confirm('Are you sure to delete this record?')) {
+    //             $.ajax({
+    //                 url: "{{ route('profile.destroy', '') }}/" + identityId,
+    //                 type: 'DELETE',
+    //                 data: {
+    //                     "_token": "{{ csrf_token() }}",
+    //                 },
+    //                 success: function(response) {
+    //                     if (response.success) {
+    //                         $row.remove();
+    //                         alert('Record deleted successfully.');
+    //                     } else {
+    //                         alert('Failed to delete the record.');
+    //                     }
+    //                 },
+    //                 error: function(response) {
+    //                     alert('Failed to delete the record.');
+    //                 }
+    //             });
+    //         }
+    //     });
+    // });
 
     document.getElementById('mySearchInput').addEventListener('keyup', function() {
         var searchValue = this.value.toLowerCase();
@@ -354,7 +354,8 @@
         });
     });
 </script>
-<script>
+
+{{-- <script>
     document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('resetButton').addEventListener('click', function() {
             // Clear the input fields
@@ -364,4 +365,4 @@
             document.getElementById('filterForm').submit();
         });
     });
-</script>
+</script> --}}

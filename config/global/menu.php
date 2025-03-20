@@ -204,7 +204,7 @@ return array(
 
         //// Customer Profile
         array(
-            'title' => 'Customer',
+            'title' => 'User',
             'path' => 'identity/profile',
             'icon' => '<i class="bi bi-person-circle" style="font-weight: 600;font-size: 18px;"></i>',
             'classes' => array('item' => 'menu-accordion'),
