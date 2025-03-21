@@ -102,10 +102,10 @@
                             <th class="min-w-175px text-center">Category Name</th>
                             <th class="min-w-175px text-center">Icon</th>
                             <th class="min-w-175px text-center">Status</th>                  
-                            <th class="min-w-175px text-center">Created&nbsp;At</th>
+                            <!-- <th class="min-w-175px text-center">Created&nbsp;At</th>
                             <th class="min-w-175px text-center">Updated&nbsp;At</th>
                             <th class="min-w-175px text-center">Created&nbsp;By</th>
-                            <th class="min-w-175px text-center">Updated&nbsp;By</th>
+                            <th class="min-w-175px text-center">Updated&nbsp;By</th> -->
                             <th class="min-w-175px text-center">Action</th>
                         </tr>
                     </thead>
@@ -123,15 +123,23 @@
                                         No Icon
                                     @endif
                                 </td>
-                                <td class="p-0 pb-3 w-50px text-center">{{$category->status}}</td>
-                                <td class="p-0 pb-3 w-50px text-center">{{$category->created_at}}</td>
+                                <!-- <td class="p-0 pb-3 w-50px text-center">{{$category->status}}</td> -->
+                                <td class="p-0 pb-3 w-50px text-center">
+                                    @if($category->status == 1)
+                                        <span class="badge badge-light-success">Active</span>
+                                    @else
+                                        <span class="badge badge-light-danger">Inactive</span>
+                                    @endif
+
+                                </td>
+                                <!-- <td class="p-0 pb-3 w-50px text-center">{{$category->created_at}}</td>
                                 <td class="p-0 pb-3 w-50px text-center">{{$category->updated_at}}</td>
                                 <td class="p-0 pb-3 w-50px text-center">{{$category->created_by}}</td>
                                 @if ($category->updated_by == null)
                                     <td class="p-0 pb-3 w-50px text-center">-</td>
                                 @else
                                     <td class="p-0 pb-3 w-50px text-center">{{ $category->updated_by }}</td>
-                                @endif
+                                @endif -->
                                 <td class="p-0 pb-3 w-50px text-center">
                                     <div class="d-flex justify-content-around">
                                         <a href="{{ route('edit_category', $category->id) }}" class="btn btn-light-primary font-weight-bold mr-2">View</a>

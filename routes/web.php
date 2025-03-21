@@ -16,6 +16,7 @@ use App\Http\Controllers\RolesController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\PushNotificationController;
 use App\Http\Controllers\SendNotificationController;
+use App\Http\Controllers\SubCategoryController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -132,7 +133,7 @@ Route::middleware('auth')->group(function () {
     Route::get('paramter/view/{id}', [ParameterMasterController::class, 'view'])->name('parameter.view');
 
     //Category
-    Route::resource('categories', CategoryController::class)->only(['index']);
+    Route::resource('categories', CategoryController::class);
 
     Route::get('category', [CategoryController::class, 'index'])->name('category.index');
     Route::get('create_category', [CategoryController::class, 'create'])->name('create_category');
@@ -141,8 +142,11 @@ Route::middleware('auth')->group(function () {
     Route::put('update_category/{id}', [CategoryController::class, 'update'])->name('update_category');
     Route::delete('category/destroy/{id}', [CategoryController::class, 'destroy'])->name('category.destroy');
 
+    Route::resource('sub_categories', SubCategoryController::class);
+    
     //News Post
     Route::resource('newses', NewsController::class)->only(['index']);
+    
 
     Route::get('news', [NewsController::class, 'index'])->name('news.index');
     Route::get('create_news', [NewsController::class, 'create'])->name('create_news');
@@ -163,7 +167,9 @@ Route::middleware('auth')->group(function () {
         Route::resource('system', SystemLogsController::class)->only(['index', 'destroy']);
         Route::resource('audit', AuditLogsController::class)->only(['index', 'destroy']);
     });
+
 });
+
 
 Route::resource('users', UsersController::class);
 

@@ -24,4 +24,12 @@ class Category extends Model
     {
         return $this->hasOne(Upload::class, 'ref_id')->where('module', 'Category');
     }
+
+    public function subCategories()
+    {
+        return $this->hasMany(SubCategory::class, 'parent_id');
+    }
+    
+    
+
 }
