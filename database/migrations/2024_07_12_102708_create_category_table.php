@@ -13,14 +13,16 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('category', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('category_name');
-            $table->enum('status',['0','1'])->default('1');
-            $table->string('created_by');
-            $table->string('updated_by')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('category')) { // Check if the table exists
+            Schema::create('category', function (Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->string('category_name');
+                $table->enum('status', ['0', '1'])->default('1');
+                $table->string('created_by');
+                $table->string('updated_by')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**
@@ -30,6 +32,8 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('category');
+        if (Schema::hasTable('category')) {
+            Schema::dropIfExists('category');
+        }
     }
 };

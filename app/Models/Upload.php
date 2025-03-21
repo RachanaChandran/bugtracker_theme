@@ -18,7 +18,7 @@ class Upload extends Model
         'path',
         'ref_id',
         'module',
-       'created_at',
+        'created_at',
         'updated_at',
     ];
 

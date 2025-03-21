@@ -235,6 +235,13 @@ return array(
                         'bullet' => '<span class="bullet bullet-dot"></span>',
                     ),
 
+                    //Sub Category
+                    array(
+                        'title' => 'Subcategory',
+                        'path' => 'sub_categories',
+                        'bullet' => '<span class="bullet bullet-dot"></span>',
+                    ),
+
                     array(
                         'title' => 'Language master',
                         'path' => 'language_master',

@@ -39,7 +39,7 @@ class CategoryController extends Controller
         return view('master_data.category.index', compact('categories', 'perPage'));
     }
 
-    public function create(): View
+    public function create(): View 
     {
         return view('master_data.category._create');
     }
