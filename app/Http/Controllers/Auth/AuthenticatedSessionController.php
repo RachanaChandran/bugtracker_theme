@@ -54,9 +54,12 @@ class AuthenticatedSessionController extends Controller
                 'email' => ['The provided credentials are incorrect']
             ]);
         }
-
+    
         $user = User::where('email', $request->email)->first();
-        return response($user);
+        $user->api_token = Str::random(60); // Generate a new API token
+        $user->save();
+    
+        return response(['user' => $user, 'api_token' => $user->api_token]);
     }
 
     /**
@@ -81,6 +84,8 @@ class AuthenticatedSessionController extends Controller
         }
         return response($user);
     }
+
+    
 
     /**
      * Destroy an authenticated session.

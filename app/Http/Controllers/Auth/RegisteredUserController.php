@@ -67,23 +67,48 @@ class RegisteredUserController extends Controller
      * @throws \Illuminate\Validation\ValidationException
      */
     public function apiStore(Request $request)
-    {
-        $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name'  => 'required|string|max:255',
-            'email'      => 'required|string|email|max:255|unique:users',
-            'password'   => ['required', 'confirmed', Rules\Password::defaults()],
-        ]);
+    { 
+        // $request->validate([
+            //     'first_name' => 'required|string|max:255',
+            //     'last_name'  => 'required|string|max:255',
+            //     'email'      => 'required|string|email|max:255|unique:users',
+            //     'password'   => ['required', 'confirmed', Rules\Password::defaults()],
+            // ]);
 
-        $token = Str::random(60);
-        $user = User::create([
-            'first_name' => $request->first_name,
-            'last_name'  => $request->last_name,
-            'email'      => $request->email,
-            'password'   => Hash::make($request->password),
-            'api_token' => hash('sha256', $token),
-        ]);
+            $token = Str::random(60);
+           
+            $user = User::create([
+                'first_name' => $request->first_name,
+                'last_name'  => $request->last_name,
+                'email'      => $request->email,
+                'password'   => Hash::make($request->password),
+                'api_token' => hash('sha256', $token),
+            ]);
+            return response($user);
 
-        return response($user);
     }
+
+    public function update(Request $request, $id)
+{
+    $request->validate([
+        'first_name' => 'sometimes|required|string|max:255',
+        'last_name'  => 'sometimes|required|string|max:255',
+        'email'      => 'sometimes|required|string|email|max:255|unique:users,email,' . $id,
+        'password'   => 'sometimes|nullable|confirmed|min:8',
+    ]);
+
+    $user = User::findOrFail($id);
+
+    $user->first_name = $request->input('first_name', $user->first_name);
+    $user->last_name = $request->input('last_name', $user->last_name);
+    $user->email = $request->input('email', $user->email);
+
+    if ($request->filled('password')) {
+        $user->password = Hash::make($request->password);
+    }
+
+    $user->save();
+
+    return response()->json(['message' => 'User updated successfully', 'user' => $user]);
+}
 }
