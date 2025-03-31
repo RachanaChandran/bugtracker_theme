@@ -4,7 +4,8 @@ use App\Http\Controllers\Api\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\SampleDataController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -32,11 +33,7 @@ Route::middleware(['web'])->group(function () {
 Route::get('/google/redirect', [GoogleAuthController::class, 'redirectToGoogle']);
 Route::get('/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
 });
-// Google OAuth Routes (GET Requests Required)
-// Route::middleware(['web'])->group(function () {
-//     Route::get('auth/google', [GoogleAuthController::class, 'redirectToGoogle']);
-//     Route::get('auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
-// });
+Route::get('/categories', [CategoryController::class, 'index']);
 
 // Sample API route
 Route::get('/profits', [SampleDataController::class, 'profits'])->name('profits');

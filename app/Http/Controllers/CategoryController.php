@@ -29,14 +29,24 @@ class CategoryController extends Controller
       
     //  }
 
-    public function index(Request $request)
+    // public function index(Request $request)
+    // {
+    //     $perPage = $request->get('per_page', 10);
+    
+    //     // Fetch categories with their respective upload icons
+    //     $categories = Category::with('upload')->paginate($perPage);
+    
+    //     return view('master_data.category.index', compact('categories', 'perPage'));
+    // }
+    public function index()
     {
-        $perPage = $request->get('per_page', 10);
-    
-        // Fetch categories with their respective upload icons
-        $categories = Category::with('upload')->paginate($perPage);
-    
-        return view('master_data.category.index', compact('categories', 'perPage'));
+        $categories = Category::with(['upload', 'subCategories'])->get();
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Categories fetched successfully',
+            'data' => $categories
+        ], 200);
     }
 
     public function create(): View 
