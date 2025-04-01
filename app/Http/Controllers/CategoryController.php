@@ -29,19 +29,20 @@ class CategoryController extends Controller
       
     //  }
 
-    // public function index(Request $request)
-    // {
-    //     $perPage = $request->get('per_page', 10);
+    public function index(Request $request)
+    {
+        $perPage = $request->get('per_page', 10);
     
-    //     // Fetch categories with their respective upload icons
-    //     $categories = Category::with('upload')->paginate($perPage);
+        // Fetch categories with their respective upload icons
+        $categories = Category::with('upload')->paginate($perPage);
     
-    //     return view('master_data.category.index', compact('categories', 'perPage'));
-    // }
-    public function index()
+        return view('master_data.category.index', compact('categories', 'perPage'));
+    }
+
+    public function apishow()
     {
         $categories = Category::with(['upload', 'subCategories'])->get();
-        
+        dd($categories);
         return response()->json([
             'success' => true,
             'message' => 'Categories fetched successfully',
@@ -57,9 +58,11 @@ class CategoryController extends Controller
     public function store(StoreCategoryRequest $request): RedirectResponse
     {
         $requestData = $request->all();
+        
         $requestData['created_by'] = Auth::user()->name;
 
         $category = Category::create($requestData);
+  
         
         // Handle file upload
         if ($request->hasFile('upload_icon')) {

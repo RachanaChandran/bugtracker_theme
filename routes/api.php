@@ -1,10 +1,9 @@
 <?php
 
-use App\Http\Controllers\Api\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\SampleDataController;
 use App\Models\User;
@@ -22,32 +21,17 @@ use Illuminate\Http\Request;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-
-// Route::post('/register', [AuthController::class, 'register']);
-// Route::post('/login', [AuthController::class, 'login']);
-// Route::middleware('auth:api')->get('/user', function (Request $request) {
-//     return $request->user();
-// });
-Route::middleware(['web'])->group(function () {
-
-Route::get('/google/redirect', [GoogleAuthController::class, 'redirectToGoogle']);
-Route::get('/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
-});
-Route::get('/categories', [CategoryController::class, 'index']);
-
-// Sample API route
-Route::get('/profits', [SampleDataController::class, 'profits'])->name('profits');
-
+// Registration and Login Routes
 Route::post('/register', [RegisteredUserController::class, 'apiStore']);
-Route::get('/register', [RegisteredUserController::class, 'apiStore']);
-
 Route::post('/login', [AuthenticatedSessionController::class, 'apiStore']);
-Route::post('/verify-token', [AuthenticatedSessionController::class, 'apiVerifyToken']);
 
-Route::post('/forgot_password', [PasswordResetLinkController::class, 'apiStore']);
-
-Route::post('/verify_token', [AuthenticatedSessionController::class, 'apiVerifyToken']);
-
+// Other routes
+Route::get('/categories', [CategoryController::class, 'apishow']);
+Route::get('/profits', [SampleDataController::class, 'profits'])->name('profits');
 Route::get('/users', [SampleDataController::class, 'getUsers']);
-
 Route::put('/user/{id}', [RegisteredUserController::class, 'update']);
+
+// Password reset routes
+Route::post('/forgot_password', [PasswordResetLinkController::class, 'apiStore']);
+Route::post('/verify-token', [AuthenticatedSessionController::class, 'apiVerifyToken']);
+Route::post('/verify_token', [AuthenticatedSessionController::class,'apiVerifyToken']);

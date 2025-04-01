@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Account\SettingsController;
-use App\Http\Controllers\Api\Auth\GoogleAuthController;
 use App\Http\Controllers\ParameterMasterController;
 use App\Http\Controllers\Auth\SocialiteLoginController;
 use App\Http\Controllers\CategoryController;
@@ -54,10 +53,6 @@ array_walk($menu, function ($val) {
         }
     }
 });
-
-
-// Route::post('auth/google', [GoogleAuthController::class, 'redirectToGoogle']);
-// Route::get('auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
 
 // Documentations pages
 Route::prefix('documentation')->group(function () {
