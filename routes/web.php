@@ -168,6 +168,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('audit', AuditLogsController::class)->only(['index', 'destroy']);
     });
 
+    
+
 });
 
 

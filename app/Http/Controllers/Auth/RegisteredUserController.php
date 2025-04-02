@@ -68,25 +68,35 @@ class RegisteredUserController extends Controller
      */
     public function apiStore(Request $request)
     { 
-        // $request->validate([
-            //     'first_name' => 'required|string|max:255',
-            //     'last_name'  => 'required|string|max:255',
-            //     'email'      => 'required|string|email|max:255|unique:users',
-            //     'password'   => ['required', 'confirmed', Rules\Password::defaults()],
-            // ]);
-
-            $token = Str::random(60);
-           
-            $user = User::create([
-                'first_name' => $request->first_name,
-                'last_name'  => $request->last_name,
-                'email'      => $request->email,
-                'password'   => Hash::make($request->password),
-                'api_token' => hash('sha256', $token),
+        try {
+            $request->validate([
+                'name'  => 'required|string|max:255',
+                'email' => 'required|string|email|max:255|unique:users',
             ]);
-            return response($user);
-
+    
+            $token = Str::random(60);
+    
+            $user = User::create([
+                'first_name' => $request->name,
+                'last_name'  => '',
+                'email'      => $request->email,
+                'password'   => Hash::make('defaultpassword'), 
+                'api_token'  => hash('sha256', $token),
+            ]);
+    
+            return response()->json([
+                'message' => 'User registered successfully',
+                'user'    => $user,
+            ], 201);
+    
+        } catch (\Exception $e) {
+            return response()->json([
+                'error'   => 'Registration failed!',
+                'message' => $e->getMessage()
+            ], 500);
+        }
     }
+    
 
     public function update(Request $request, $id)
 {

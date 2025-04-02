@@ -47,19 +47,36 @@ class AuthenticatedSessionController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function apiStore(LoginRequest $request)
+    public function apiStore(Request $request)
     {
-        if (!Auth::attempt($request->only('email', 'password'))) {
-            throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect']
-            ]);
+        // Validate input
+        $request->validate([
+            'name'  => 'required|string|max:255',
+            'email' => 'required|string|email',
+        ]);
+    
+        // Find user by first_name and email
+        $user = User::where('first_name', $request->name)
+                    ->where('email', $request->email)
+                    ->first();
+    
+        // If user not found, return error
+        if (!$user) {
+            return response()->json([
+                'error'   => 'Unauthorized',
+                'message' => 'User not found'
+            ], 401);
         }
     
-        $user = User::where('email', $request->email)->first();
-        $user->api_token = Str::random(60); // Generate a new API token
+        // Generate a new API token
+        $user->api_token = Str::random(60);
         $user->save();
     
-        return response(['user' => $user, 'api_token' => $user->api_token]);
+        return response()->json([
+            'message'   => 'Login successful',
+            'user'      => $user,
+            'api_token' => $user->api_token
+        ], 200);
     }
 
     /**

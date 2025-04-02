@@ -42,7 +42,7 @@ class CategoryController extends Controller
     public function apishow()
     {
         $categories = Category::with(['upload', 'subCategories'])->get();
-        dd($categories);
+  
         return response()->json([
             'success' => true,
             'message' => 'Categories fetched successfully',

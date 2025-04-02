@@ -30,6 +30,7 @@ Route::get('/categories', [CategoryController::class, 'apishow']);
 Route::get('/profits', [SampleDataController::class, 'profits'])->name('profits');
 Route::get('/users', [SampleDataController::class, 'getUsers']);
 Route::put('/user/{id}', [RegisteredUserController::class, 'update']);
+Route::get('/user/{id}', [RegisteredUserController::class, 'getUser']);
 
 // Password reset routes
 Route::post('/forgot_password', [PasswordResetLinkController::class, 'apiStore']);
