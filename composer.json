@@ -15,7 +15,7 @@
         "jackiedo/log-reader": "^2.2",
         "laravel/framework": "^9.0",
         "laravel/passport": "^12.4",
-        "laravel/sanctum": "^3.3",
+        "laravel/sanctum": "2.15",
         "laravel/socialite": "^5.18",
         "laravel/tinker": "^2.5",
         "phpoffice/phpspreadsheet": "^2.1",
