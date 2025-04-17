@@ -49,7 +49,24 @@ class CategoryController extends Controller
             'data' => $categories
         ], 200);
     }
-
+    public function apiShowById($id)
+    {
+        $category = Category::with(['upload', 'subCategories'])->find($id);
+    
+        if ($category) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Category fetched successfully.',
+                'data' => $category
+            ], 200);
+        } else {
+            return response()->json([
+                'success' => false,
+                'message' => 'Category not found.',
+            ], 404);
+        }
+    }
+    
     public function create(): View 
     {
         return view('master_data.category._create');

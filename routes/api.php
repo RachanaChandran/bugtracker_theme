@@ -27,6 +27,8 @@ Route::post('/login', [AuthenticatedSessionController::class, 'apiStore']);
 
 // Other routes
 Route::get('/categories', [CategoryController::class, 'apishow']);
+Route::get('/categories/{id}', [CategoryController::class, 'apiShowById']);
+
 Route::get('/profits', [SampleDataController::class, 'profits'])->name('profits');
 Route::get('/users', [SampleDataController::class, 'getUsers']);
 Route::put('/user/{id}', [RegisteredUserController::class, 'update']);
