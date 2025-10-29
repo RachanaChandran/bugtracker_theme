@@ -22,7 +22,7 @@
 	<div class="app-navbar-item ms-1 ms-lg-3" id="kt_header_user_menu_toggle">
 		<!--begin::Menu wrapper-->
 		<div class="cursor-pointer symbol symbol-35px symbol-md-40px" data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
-			<img src="{{ auth()->user()->avatarUrl }}" alt="user" />
+			<img alt="Logo" src="{{ asset(theme()->getMediaUrlPath() . 'logos/user.jpg') }}" class="h-40px app-sidebar-logo-default" />
 		</div>
 		@include('partials/menus/_user-account-menu')
 		<!--end::Menu wrapper-->

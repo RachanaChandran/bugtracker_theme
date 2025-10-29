@@ -8,7 +8,7 @@
 			<span class="fs-2hx fw-bold text-white me-2 lh-1 ls-n2">69</span>
 			<!--end::Amount-->
 			<!--begin::Subtitle-->
-			<span class="text-white opacity-75 pt-1 fw-semibold fs-6">Active Projects</span>
+			<span class="text-white opacity-75 pt-1 fw-semibold fs-6">Total Issues</span>
 			<!--end::Subtitle-->
 		</div>
 		<!--end::Title-->
@@ -30,4 +30,4 @@
 	</div>
 	<!--end::Card body-->
 </div>
-<!--end::Card widget 20-->
+<!--end::Card widget 20-->

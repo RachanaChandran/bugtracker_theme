@@ -7,7 +7,7 @@
     <!--begin::Timeline icon-->
     <div class="timeline-icon symbol symbol-circle symbol-40px">
         <div class="symbol-label bg-light">
-            <?{!! theme()->getSvgIcon("icons/duotune/art/art005.svg", "svg-icon-2 svg-icon-gray-500") !!}
+            {!! theme()->getSvgIcon("icons/duotune/art/art005.svg", "svg-icon-2 svg-icon-gray-500") !!}
         </div>
     </div>
     <!--end::Timeline icon-->

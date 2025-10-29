@@ -198,21 +198,39 @@ return array(
         //// Dashboard
         array(
             'title' => 'Dashboard',
-            'path' => '',
+            'path' => 'dashboard',
             'icon' => '<i class="bi bi-grid-1x2-fill" style="font-weight: 600;font-size: 18px;"></i>',
         ),
 
         //// Customer Profile
         array(
-            'title' => 'User',
-            'path' => 'identity/profile',
+            'title' => 'Users',
             'icon' => '<i class="bi bi-person-circle" style="font-weight: 600;font-size: 18px;"></i>',
-            'classes' => array('item' => 'menu-accordion'),
-        ),
 
+            'classes' => array('item' => 'menu-accordion'),
+            'attributes' => array(
+                "data-kt-menu-trigger" => "click",
+            ),
+            'sub' => array(
+                'class' => 'menu-sub-accordion menu-active-bg',
+                'items' => array(
+                    array(
+                        'title' => 'Users details',
+                        'path' => 'users/details',
+                        'bullet' => '<span class="bullet bullet-dot"></span>',
+                    ),
+                    array(
+                        'title' => 'Add User',
+                        'path' => 'user/add',
+                        'bullet' => '<span class="bullet bullet-dot"></span>',
+                    ),
+
+                ),
+            ),
+        ),
         ////Master
         array(
-            'title' => 'Master',
+            'title' => 'Issue',
             'icon' => '<i class="bi bi-nut-fill" style="font-weight: 600;font-size: 18px;"></i>',
 
             'classes' => array('item' => 'menu-accordion'),
@@ -222,116 +240,51 @@ return array(
             'sub' => array(
                 'class' => 'menu-sub-accordion menu-active-bg',
                 'items' => array(
-
                     array(
-                        'title' => 'Parameter Master',
-                        'path' => 'parameters',
+                        'title' => 'Issues',
+                        'path' => 'issues',
+                        'bullet' => '<span class="bullet bullet-dot"></span>',
+                    ),
+                    array(
+                        'title' => 'Add Issue',
+                        'path' => 'add/issue',
                         'bullet' => '<span class="bullet bullet-dot"></span>',
                     ),
 
-                    array(
-                        'title' => 'Category',
-                        'path' => 'categories',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
-
-                    //Sub Category
-                    array(
-                        'title' => 'Subcategory',
-                        'path' => 'sub_categories',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
-
-                    array(
-                        'title' => 'Language master',
-                        'path' => 'language_master',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
                 ),
             ),
         ),
 
         ////News Post
-        array(
-            'title' => 'News Post',
-            'icon' => '<i class="bi bi-display" style="font-weight: 600;font-size: 18px;"></i>',
-
+         array(
+            'title' => 'Status Log',
+            'path' => 'statuslog',
+            'icon' => '<i class="bi bi-person-circle" style="font-weight: 600;font-size: 18px;"></i>',
             'classes' => array('item' => 'menu-accordion'),
-            'attributes' => array(
-                "data-kt-menu-trigger" => "click",
-            ),
-            'sub' => array(
-                'class' => 'menu-sub-accordion menu-active-bg',
-                'items' => array(
-
-                    array(
-                        'title' => 'News',
-                        'path' => 'newses',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
-                ),
-            ),
-        ),
-
-        ////Access Control
-        array(
-            'title' => 'Access Control',
-            'icon' => '<i class="bi bi-stack" style="font-weight: 600;font-size: 18px;"></i>',
-            'classes' => array('item' => 'menu-accordion'),
-            'attributes' => array(
-                "data-kt-menu-trigger" => "click",
-            ),
-            'sub' => array(
-                'class' => 'menu-sub-accordion menu-active-bg',
-                'items' => array(
-
-                    array(
-                        'title' => 'Roles',
-                        'path' => 'roles',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
-                    array(
-                        'title' => 'Users',
-                        'path' => 'users',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
-
-                ),
-            ),
         ),
 
         ////Setting
-        array(
-            'title' => 'Settings',
-            'icon' => '<i class="bi bi-gear-fill" style="font-weight: 600;font-size: 18px;"></i>',
+        // array(
+        //     'title' => 'Settings',
+        //     'icon' => '<i class="bi bi-gear-fill" style="font-weight: 600;font-size: 18px;"></i>',
 
-            'classes' => array('item' => 'menu-accordion'),
-            'attributes' => array(
-                "data-kt-menu-trigger" => "click",
-            ),
-            'sub' => array(
-                'class' => 'menu-sub-accordion menu-active-bg',
-                'items' => array(
+        //     'classes' => array('item' => 'menu-accordion'),
+        //     'attributes' => array(
+        //         "data-kt-menu-trigger" => "click",
+        //     ),
+        //     'sub' => array(
+        //         'class' => 'menu-sub-accordion menu-active-bg',
+        //         'items' => array(
 
-                    array(
-                        'title' => 'Social Media',
-                        'path' => 'setting/social_media',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
-                    array(
-                        'title' => 'Notification Setting',
-                        'path' => 'setting/push_notification',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
-                    array(
-                        'title' => ' Send Notification',
-                        'path' => 'setting/send_notification',
-                        'bullet' => '<span class="bullet bullet-dot"></span>',
-                    ),
+        //             array(
+        //                 'title' => 'Log Out',
+        //                 'path' => '/logout',
+        //                 'bullet' => '<span class="bullet bullet-dot"></span>',
+        //             ),
 
-                ),
-            ),
-        ),
+        //         ),
+        //     ),
+        // ),
 
         //// Modules
         // array(

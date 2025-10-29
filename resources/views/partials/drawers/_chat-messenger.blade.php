@@ -47,7 +47,7 @@
 
                 <!--begin::Close-->
                 <div class="btn btn-sm btn-icon btn-active-light-primary" id="kt_drawer_chat_close">
-                    <?{!! theme()->getSvgIcon("icons/duotune/arrows/arr061.svg", "svg-icon-2") !!}
+                    {!! theme()->getSvgIcon("icons/duotune/arrows/arr061.svg", "svg-icon-2") !!}
                 </div>
                 <!--end::Close-->
             </div>

@@ -22,7 +22,7 @@
 
 			<div class="card-toolbar">
 				<button type="button" class="btn btn-sm btn-icon btn-active-light-primary me-n5" id="kt_activities_close">
-					<?{!! theme()->getSvgIcon("icons/duotune/arrows/arr061.svg", "svg-icon-1") !!}
+					{!! theme()->getSvgIcon("icons/duotune/arrows/arr061.svg", "svg-icon-1") !!}
 				</button>
 			</div>
 		</div>
@@ -67,7 +67,7 @@
 		<!--begin::Footer-->
 		<div class="card-footer py-5 text-center" id="kt_activities_footer">
 			<a href="<?php echo theme()->getPageUrl('pages/user-profile/activity')?>" class="btn btn-bg-body text-primary">
-				View All Activities <?{!! theme()->getSvgIcon("icons/duotune/arrows/arr064.svg", "svg-icon-3 svg-icon-primary") !!}
+				View All Activities {!! theme()->getSvgIcon("icons/duotune/arrows/arr064.svg", "svg-icon-3 svg-icon-primary") !!}
 			</a>
 		</div>
 		<!--end::Footer-->

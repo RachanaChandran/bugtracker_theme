@@ -7,7 +7,7 @@
     <div class="card-header card-header-stretch">
         <!--begin::Title-->
         <div class="card-title d-flex align-items-center">
-            <?{!! theme()->getSvgIcon("icons/duotune/general/gen014.svg", "svg-icon-1 svg-icon-primary me-3 lh-0") !!}
+            {!! theme()->getSvgIcon("icons/duotune/general/gen014.svg", "svg-icon-1 svg-icon-primary me-3 lh-0") !!}
 
             <h3 class="fw-bold m-0 text-gray-800">Jan 23, <?php echo date("Y")?></h3>
         </div>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\SettingsController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ParameterMasterController;
 use App\Http\Controllers\Auth\SocialiteLoginController;
 use App\Http\Controllers\CategoryController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\SendNotificationController;
 use App\Http\Controllers\SubCategoryController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -63,6 +65,7 @@ Route::prefix('documentation')->group(function () {
 
 Route::middleware('auth')->group(function () {
     // Account pages
+
     Route::prefix('account')->group(function () {
         Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
@@ -155,19 +158,37 @@ Route::middleware('auth')->group(function () {
     Route::put('update_news/{id}', [NewsController::class, 'update'])->name('update_news');
     Route::delete('news/destroy/{id}', [NewsController::class, 'destroy'])->name('news.destroy');
 
-    //Language Master
-    Route::resource('language_master', LanguageMasterController::class)->only(['index']);
-    Route::get('language_master/create', [LanguageMasterController::class, 'create'])->name('language_master.create');
-    Route::post('language_master/store', [LanguageMasterController::class, 'store'])->name('language_master.store');
-    Route::delete('language_master/destroy/{id}', [LanguageMasterController::class, 'destroy'])->name('language_master.destroy');
-
-
     // Logs pages
     Route::prefix('log')->name('log.')->group(function () {
         Route::resource('system', SystemLogsController::class)->only(['index', 'destroy']);
         Route::resource('audit', AuditLogsController::class)->only(['index', 'destroy']);
     });
 
+Route::get('/dashboard', [AdminController::class, 'index'])->name('index');
+// Route::post('/login', [AdminController::class, 'login'])->name('login.post');
+Route::get('add/issue', [AdminController::class, 'add'])->name('add.issue');
+Route::get('/issues', [AdminController::class, 'dashboard'])->name('issues');
+Route::get('/dashboard/getdata', [AdminController::class, 'getData'])->name('dashboard.getdata');
+Route::post('/create', [AdminController::class, 'create'])->name('create');
+Route::get('/view/{id}', [AdminController::class, 'view'])->name('view');
+Route::get('/edit/{id}', [AdminController::class, 'edit'])->name('edit');
+Route::post('/update/{id}', [AdminController::class, 'update'])->name('update');
+
+Route::get('/users/details', [AdminController::class, 'getUser'])->name('users.get');
+Route::delete('/users/delete/{id}', [AdminController::class, 'deleteUsers'])->name('users.delete');
+Route::get('user/add', [AdminController::class, 'addUser'])->name('user.add');
+Route::post('user/store', [AdminController::class, 'storeUser'])->name('user.store');
+
+
+Route::get('/statuslog',[AdminController::class,'statusLog'])->name('statuslog');
+
+Route::get('/comment/{id}',[AdminController::class,'comment'])->name('comment');
+Route::post('/comment/add/{id}',[AdminController::class,'addComment'])->name('comment.add');
+Route::post('/comment/update',[AdminController::class,'updateComment'])->name('comment.update');
+
+Route::get('/statuslog/getdata',[AdminController::class,'statusGetData'])->name('logs.getdata');
+Route::delete('/delete/{id}',[AdminController::class,'delete']);
+Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
     
 
 });
@@ -184,3 +205,4 @@ Route::get('/auth/redirect/{provider}', [SocialiteLoginController::class, 'redir
 require __DIR__ . '/auth.php';
 
 //profile
+// Route::get('/', [AdminController::class, 'index'])->name('login');
